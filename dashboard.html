@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UP380 — Cavalcante Supermercado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<link rel="stylesheet" href="css/main.css">
+</head><body>
+<div class="sb">
+  <div class="sb-logo">
+    <h1 class="brand-name"><span class="up">UP</span><span class="num">380</span></h1>
+    <button onclick="location.reload()" title="Recarregar dados" style="background:#F08020;border:none;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px;margin-right:6px;padding:0" aria-label="Recarregar">↻</button>
+    <button class="sb-toggle" id="sbToggle" onclick="toggleSidebar()" aria-label="Alternar menu">
+      <svg class="ic-open" viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="ic-close" viewBox="0 0 20 20" fill="none"><path d="M13 4L4 10l9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+  </div>
+  <div class="sb-cl"><div class="cl2">Cliente</div><div class="cn2" id="cavClienteNome">Atacadão Centro</div></div>
+  <nav class="sb-nav">
+    <div class="ni ac" onclick="nav('dashboard',this)"><span class="ic">⏵</span><span>Dashboard</span></div>
+    <div class="ni" onclick="nav('painel',this)"><span class="ic">⏵</span><span>Painel de Vendas</span></div>
+    <div class="ni" onclick="nav('dre',this)"><span class="ic">⏵</span><span>DRE</span></div>
+    <div class="ni" onclick="nav('indicadores',this)"><span class="ic">⏵</span><span>Indicadores de Vendas</span></div>
+    <div class="ni" onclick="nav('previsao',this)"><span class="ic">⏵</span><span>Caixa Projetado</span></div>
+    <div class="ni" onclick="nav('antecipacoes',this)"><span class="ic">⏵</span><span>Antecipações</span></div>
+    <div class="ni" onclick="nav('bancario',this)"><span class="ic">⏵</span><span>Conciliação Bancária</span></div>
+    <div class="ni" onclick="nav('taxas',this)"><span class="ic">⏵</span><span>Auditoria de Taxas</span></div>
+    <div class="ni" onclick="nav('maquininhas',this)"><span class="ic">⏵</span><span>Maquininhas</span></div>
+    <div class="ni" onclick="nav('adquirentes',this)"><span class="ic">⏵</span><span>Adquirentes</span></div>
+    <div class="ni" onclick="nav('book',this)" style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:6px"><span class="ic">⏵</span><span>Book Executivo</span></div>
+    <div class="ni" onclick="location.href='importar.html'" style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:6px"><span class="ic">⏵</span><span>Importar Dados</span></div>
+  </nav>
+  <div class="sb-ft"><div class="pw">Powered by UP380</div><div class="ct">v7 · 17/08 10:22</div></div>
+</div>
+
+<div class="mn">
+
+  <div class="pg ac" id="pg-dashboard">
+    <div class="ph"><h2>Dashboard Executivo</h2><span class="bd" id="bdDash">—</span></div>
+    <div id="filter-dashboard" class="page-filter"></div>
+    <div class="intro-card" id="ruleCaixa"></div>
+    <h3 style="font-size:14px;font-weight:700;color:var(--nv);margin:8px 0 12px;letter-spacing:.3px;border-left:4px solid var(--or);padding-left:10px">Faturamento por Competência</h3>
+    <div class="cg" id="dFatC"></div>
+    <div class="cc" style="margin-bottom:24px"><h3>Faturamento por Mês</h3><div class="chart-wrap" style="height:260px"><canvas id="dFatCh1"></canvas></div></div>
+    <h3 style="font-size:14px;font-weight:700;color:var(--nv);margin:24px 0 12px;letter-spacing:.3px;border-left:4px solid var(--or);padding-left:10px">Resumo Operacional</h3>
+    <div class="cg" id="dC"></div>
+    <div class="cr">
+      <div class="cc"><h3>Vendas por Dia</h3><div class="chart-wrap" style="height:260px"><canvas id="ch1"></canvas></div></div>
+      <div class="cc"><h3>Distribuição por Modalidade</h3><div class="chart-wrap" style="height:260px"><canvas id="ch2"></canvas></div></div>
+    </div>
+    <div class="cr">
+      <div class="cc"><h3>Volume por Bandeira</h3><div class="chart-wrap" style="height:260px"><canvas id="ch3"></canvas></div></div>
+      <div class="cc"><h3>Comparativo Mensal</h3><div class="chart-wrap" style="height:260px"><canvas id="ch4"></canvas></div></div>
+    </div>
+    <div class="ic2"><h3>Análise</h3><div id="dI"></div></div>
+  </div>
+
+  <div class="pg" id="pg-painel">
+    <div class="ph"><h2>Painel de Vendas</h2><span class="bd" id="bdPainel">—</span></div>
+    <div id="filter-painel" class="page-filter"></div>
+    <div class="intro-card"><h4>Como utilizar</h4><p>Clique em qualquer dia do calendário para abrir o detalhamento completo: bandeiras, modalidades, produtos e ticket médio.</p></div>
+    <div class="cg" id="painelC"></div>
+    <div class="cc"><h3>Selecione o mês</h3><div class="month-tabs" id="monthTabs"></div></div>
+    <div class="cal-wrap">
+      <div class="cal-head"><h3 id="calTitle">—</h3>
+        <div class="cal-legend">
+          <div class="ll"><span class="ll-dot" style="background:#FFF8EC"></span>Baixo</div>
+          <div class="ll"><span class="ll-dot" style="background:#FFE0A6"></span>Médio</div>
+          <div class="ll"><span class="ll-dot" style="background:linear-gradient(135deg,#FFB833,#E8922A)"></span>Alto</div>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="cr">
+      <div class="cc"><h3>Top 10 Dias do Mês</h3><div class="chart-wrap" style="height:280px"><canvas id="painelCh1"></canvas></div></div>
+      <div class="cc"><h3>Bandeiras do Mês</h3><div class="chart-wrap" style="height:280px"><canvas id="painelCh2"></canvas></div></div>
+    </div>
+    <div class="cr">
+      <div class="cc"><h3>Evolução Diária</h3><div class="chart-wrap" style="height:280px"><canvas id="painelCh3"></canvas></div></div>
+      <div class="cc"><h3>Por Dia da Semana</h3><div class="chart-wrap" style="height:280px"><canvas id="painelCh4"></canvas></div></div>
+    </div>
+    <div class="tc">
+      <h3>Detalhamento por Modalidade</h3>
+      <table id="painelTm"><thead><tr><th>Modalidade</th><th class="tr">Qtd</th><th class="tr">Bruto</th><th class="tr">Taxa</th><th class="tr">Líquido</th><th class="tr">Ticket</th><th class="tr">Share</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <div class="pg" id="pg-dre">
+    <div class="ph"><h2>DRE de Cartões</h2><span class="bd" id="bdDre">—</span></div>
+    <div id="filter-dre" class="page-filter"></div>
+    <div class="cg" id="dreC"></div>
+    <div class="cc"><h3>Demonstrativo</h3><div id="dreTable"></div></div>
+    <div class="cr">
+      <div class="cc"><h3>Receita vs Custos (mensal)</h3><div class="chart-wrap" style="height:280px"><canvas id="ch11"></canvas></div></div>
+      <div class="cc"><h3>Composição</h3><div class="chart-wrap" style="height:280px"><canvas id="ch12"></canvas></div></div>
+    </div>
+    <div class="ic2"><h3>Análise</h3><div id="dreI"></div></div>
+  </div>
+
+  <div class="pg" id="pg-indicadores">
+    <div class="ph"><h2>Indicadores de Vendas</h2><span class="bd" id="bdInd">Comparativo Mensal</span></div>
+    <div id="filter-indicadores" class="page-filter"></div>
+    <div class="intro-card"><h4>Sobre esta análise</h4><p>Comparativos mês a mês (MoM) + acumulado do ano (YTD). Identifica tendências, sazonalidade e variações de performance.</p></div>
+    <div class="cg" id="indMomC"></div>
+    <div class="cc"><h3>Acumulado do Ano (YTD)</h3><div class="cg" id="indYtdC"></div></div>
+    <div class="cr">
+      <div class="cc"><h3>Evolução Mensal — Faturamento Bruto</h3><div class="chart-wrap" style="height:280px"><canvas id="indCh1"></canvas></div></div>
+      <div class="cc"><h3>Variação Mensal (%)</h3><div class="chart-wrap" style="height:280px"><canvas id="indCh2"></canvas></div></div>
+    </div>
+    <div class="cr">
+      <div class="cc"><h3>Sazonalidade — Dia da Semana</h3><div class="chart-wrap" style="height:280px"><canvas id="indCh3"></canvas></div></div>
+      <div class="cc"><h3>Top 5 Dias do Período</h3><div class="tc" id="indTopDias" style="margin:0;padding:0;border:none;box-shadow:none"></div></div>
+    </div>
+    <div class="cc">
+      <h3>Variação MoM — Por Modalidade</h3>
+      <div class="chart-wrap" style="height:280px"><canvas id="indCh4"></canvas></div>
+    </div>
+    <div class="tc">
+      <h3>Tabela Comparativa Mensal</h3>
+      <table id="indT"><thead><tr><th>Mês</th><th class="tr">Faturamento</th><th class="tr">Var %</th><th class="tr">Transações</th><th class="tr">Var %</th><th class="tr">Ticket Médio</th><th class="tr">Var %</th><th class="tr">PIX %</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="pg" id="pg-previsao">
+    <div class="ph"><h2>Caixa Projetado</h2><span class="bd" id="pvBadge">Cockpit</span></div>
+    <div class="fb">
+      <div class="fg fg--accent"><label>Modo</label>
+        <select id="pvModo" onchange="rPrevisao()"><option value="previsao">📅 Previsão (futuro)</option><option value="confirmado">✅ Confirmado (recebido)</option></select>
+      </div>
+      <div class="fg"><label>Mês</label>
+        <select id="pvMes" onchange="rPrevisao()"></select>
+      </div>
+      <button onclick="exportPrevisaoMesExcel()" style="margin-left:auto;padding:8px 14px;background:var(--ok);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600">↓ Exportar Excel do Mês</button>
+    </div>
+    <div id="filter-previsao" class="page-filter" style="display:none"></div>
+    <div class="cp-hero" id="pvHero"></div>
+    <div class="cp-cockpit" id="pvCockpit"></div>
+    <div class="cp-timeline">
+      <h3>Fluxo de Recebimento — Dia a Dia</h3>
+      <p class="cp-timeline-sub">Pontos destacados em verde indicam picos de recebimento. Clique em qualquer dia para detalhes.</p>
+      <div class="cp-flow" id="pvFlow"></div>
+    </div>
+    <div class="cc"><h3>Curva de Recebimento — Diário e Acumulado</h3><div class="chart-wrap" style="height:320px"><canvas id="pvCh1"></canvas></div></div>
+    <div class="tc">
+      <h3>Agenda Diária Completa</h3>
+      <table id="pvT"><thead><tr><th>Data</th><th>Dia</th><th class="tr">Qtd Parc.</th><th class="tr">Bruto</th><th class="tr">Líquido</th><th class="tr">Acumulado</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="pg" id="pg-antecipacoes">
+    <div class="ph"><h2>Antecipações</h2><span class="bd" id="bdAnt">—</span></div>
+    <div class="intro-card"><h4>Sobre Antecipações</h4><p>Vendas com <strong>recebimento automático antecipado</strong> (taxa adicional sobre o Taxa padrão da Rede).</p></div>
+    <div class="cg" id="antC"></div>
+    <div class="cc" id="antEmpty" style="display:none;text-align:center;padding:60px 20px;">
+      <div style="font-size:42px;margin-bottom:10px;color:var(--ok)">✓</div>
+      <h3 style="border:none;padding:0;justify-content:center">Nenhuma antecipação no período</h3>
+      <p style="font-size:13px;color:var(--g500);margin-top:8px">Os recebimentos seguem o prazo padrão da adquirente, sem custo adicional de antecipação.</p>
+    </div>
+  </div>
+
+  <div class="pg" id="pg-adquirentes">
+    <div class="ph"><h2>Adquirentes &amp; Bandeiras</h2><span class="bd">Rede + PIX + Vouchers</span></div>
+    <div id="filter-adquirentes" class="page-filter"></div>
+    <div class="cg" id="adqC"></div>
+    <div class="tc"><h3>Por Canal</h3><table id="adqT"><thead><tr><th>Canal</th><th class="tr">Qtd</th><th class="tr">Bruto</th><th class="tr">Líquido</th><th class="tr">Taxas</th><th class="tr">Taxa Total</th><th class="tr">Share</th></tr></thead><tbody></tbody></table></div>
+    <div class="tc"><h3>Por Bandeira</h3><table id="bdT"><thead><tr><th>Bandeira</th><th class="tr">Qtd</th><th class="tr">Bruto</th><th class="tr">Líquido</th><th class="tr">Taxas</th><th class="tr">Share</th></tr></thead><tbody></tbody></table></div>
+    <div class="cr">
+      <div class="cc"><h3>Taxa por Canal</h3><div class="chart-wrap" style="height:280px"><canvas id="adqCh1"></canvas></div></div>
+      <div class="cc"><h3>Volume por Bandeira</h3><div class="chart-wrap" style="height:280px"><canvas id="adqCh2"></canvas></div></div>
+    </div>
+  </div>
+
+  <div class="pg" id="pg-book">
+    <div class="ph"><h2>Book Executivo</h2><span class="bd" id="bdBook">—</span></div>
+    <div id="filter-book" class="page-filter"></div>
+    <div class="intro-card no-print"><h4>Apresentação Mensal</h4><p>Gere o material executivo do mês para apresentar ao cliente do BPO Financeiro. Use <strong>Ctrl+P</strong> e selecione "Salvar como PDF" para exportar.</p>
+    <button onclick="window.print()" style="background:var(--or);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;margin-top:6px">Imprimir / Gerar PDF</button></div>
+    <div id="bookContent"></div>
+  </div>
+
+  <div class="pg" id="pg-bancario">
+    <div class="ph"><h2>Conciliação Bancária</h2><span class="bd" id="bdBanc">Itaú · Ag 4313 · CC 0098977-6</span></div>
+    <div id="filter-bancario" class="page-filter"></div>
+    <div class="intro-card"><h4>Sobre esta análise</h4><p>Confronta a <strong>agenda de pagamento da Rede</strong> (o que ela se comprometeu a pagar) com o <strong>comprovante de depósito da própria Rede</strong> (o que ela declara ter depositado), somando os <strong>ajustes</strong> que ela desconta direto do recebível — aluguel de maquininha e taxa de antecipação.</p><p style="margin-top:6px"><strong>Depósito = Previsto − Ajustes.</strong> O dia fecha quando a diferença é menor que R$ 5,00. O extrato do Itaú entra como referência do que passou pela conta, mas não é a base do cálculo — ele sofre defasagem D+N e não enxerga o que foi cedido ao Tribanco.</p></div>
+    <div id="bcC"></div>
+    <div class="cc"><h3>Composição do Extrato (todos os créditos)</h3><div id="bcCats"></div></div>
+    <div class="cr">
+      <div class="cc"><h3>Créditos por Dia (extrato)</h3><div class="chart-wrap" style="height:280px"><canvas id="bcCh1"></canvas></div></div>
+      <div class="cc"><h3>Composição por Categoria</h3><div class="chart-wrap" style="height:280px"><canvas id="bcCh2"></canvas></div></div>
+    </div>
+    <div class="intro-card"><h4>Calendário de Conciliação</h4><p>Comparação <strong>diária</strong> dos depósitos Rede esperados × efetivamente recebidos no extrato. Clique em qualquer dia para ver o detalhamento completo.</p></div>
+    <div class="cc"><h3>Selecione o mês</h3><div class="month-tabs" id="bcMonthTabs"></div></div>
+    <div class="cal-wrap">
+      <div class="cal-head"><h3 id="bcCalTitle">—</h3>
+        <div class="cal-legend">
+          <div class="ll"><span class="ll-dot" style="background:#F0FDF4;border-color:var(--ok)"></span>Conciliado</div>
+          <div class="ll"><span class="ll-dot" style="background:#FAF5FF;border-color:#C4B5FD"></span>Com ajuste</div>
+          <div class="ll"><span class="ll-dot" style="background:#FEF2F2;border-color:var(--er)"></span>Divergência</div>
+          <div class="ll"><span class="ll-dot" style="background:#F8FAFC;border-color:#CBD5E1"></span>Sem depósito</div>
+        </div>
+      </div>
+      <div class="cal-grid" id="bcCalGrid"></div>
+    </div>
+    <div class="tc">
+      <h3>Detalhamento Diário</h3>
+      <table id="bcT"><thead><tr><th>Data</th><th class="tr">Parc.</th><th class="tr">Previsto pela Rede</th><th class="tr">Depositado</th><th class="tr">Ajustes</th><th class="tr">Diferença</th><th class="txc">Status</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="pg" id="pg-taxas">
+    <div class="ph"><h2>Auditoria de Taxas</h2><span class="bd" id="bdTax">—</span></div>
+    <div id="filter-taxas" class="page-filter"></div>
+    <div class="intro-card"><h4>Sobre esta auditoria</h4><p>Comparação das <strong>taxas contratadas</strong> com a Rede vs <strong>taxas efetivamente aplicadas</strong> em cada venda. Identifica divergências e estima impacto financeiro.</p></div>
+    <div class="cg" id="taxC"></div>
+    <div class="cc"><h3>Tabela de Taxas Contratadas (Contrato Rede)</h3><div id="taxContratoTbl" style="overflow-x:auto"></div></div>
+    <div class="cc"><h3>Auditoria · Contratado vs Aplicado</h3><div id="taxAuditTbl" style="overflow-x:auto"></div></div>
+    <div class="cr">
+      <div class="cc"><h3>Divergência por Categoria (em R$)</h3><div class="chart-wrap" style="height:280px"><canvas id="taxCh1"></canvas></div></div>
+      <div class="cc"><h3>Taxa Contratada vs Aplicada (pp)</h3><div class="chart-wrap" style="height:280px"><canvas id="taxCh2"></canvas></div></div>
+    </div>
+    <div class="ic2"><h3>Análise</h3><div id="taxI"></div></div>
+  </div>
+
+  <div class="pg" id="pg-maquininhas">
+    <div class="ph"><h2>Maquininhas &amp; Contrato</h2><span class="bd" id="bdMaq">—</span></div>
+    <div class="intro-card"><h4>Contrato Rede</h4><p>Frota completa de maquininhas com status, mensalidade contratada, descontos e valor efetivamente cobrado.</p></div>
+    <div class="cg" id="maqC"></div>
+    <div class="cr">
+      <div class="cc"><h3>Por Modelo</h3><div class="chart-wrap" style="height:280px"><canvas id="maqCh1"></canvas></div></div>
+      <div class="cc"><h3>Mensalidade Integral × Cobrado</h3><div class="chart-wrap" style="height:280px"><canvas id="maqCh2"></canvas></div></div>
+    </div>
+    <div class="tc">
+      <h3>Detalhamento das Maquininhas</h3>
+      <table id="maqT"><thead><tr><th>Modelo</th><th>Serial</th><th>Instalação</th><th class="txc">Situação</th><th class="tr">Mensalidade</th><th class="tr">Desconto</th><th>Tipo</th><th class="tr">Cobrado</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+</div>
+
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head"><h3 id="mdHead">—</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body" id="mdBody"></div>
+  </div>
+</div>
+
+<div id="uc-loader" style="position:fixed;inset:0;background:rgba(15,36,71,.85);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:Segoe UI,sans-serif;">
+  <div style="width:60px;height:60px;border:5px solid rgba(255,255,255,.15);border-top-color:#E8922A;border-radius:50%;animation:sp .8s linear infinite;"></div>
+  <div style="margin-top:20px;font-size:14px;letter-spacing:1px;">Carregando UpCard...</div>
+  <div id="uc-loader-sub" style="margin-top:8px;font-size:11px;opacity:.6;">consultando fn_dashboard_data</div>
+</div>
+
+<script src="js/data_default.js"></script>
+<script src="js/seletor.js"></script>
+<script src="js/app.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/cache_clear.js"></script>
+<script src="js/banco_observer.js"></script>
+</body></html>
