@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Importar Dados - Cavalcante Â· UpCard</title>
+<title>Importar Dados - Atacado Sul (Demo) Â· AuditSystem</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
 <style>
-:root{--o:#F08020;--o1:#FDEBD9;--n:#0F2447;--n2:#1E3A6B;--bg:#F5F7FA;--bd:#E5E7EB;--tx:#0F172A;--txm:#475569;--ok:#10B981;--er:#EF4444;--wn:#F59E0B;--roxo:#9333EA}
+:root{--o:#111111;--o1:#FDEBD9;--n:#111111;--n2:#1E3A6B;--bg:#F5F7FA;--bd:#E5E7EB;--tx:#0F172A;--txm:#475569;--ok:#10B981;--er:#EF4444;--wn:#F59E0B;--roxo:#9333EA}
 *{box-sizing:border-box}
 body{font-family:Poppins,system-ui,sans-serif;margin:0;background:var(--bg);color:var(--tx);font-size:14px}
 header{background:var(--n);color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
@@ -62,7 +62,7 @@ button.pu{background:var(--roxo)}
 .kpi{background:#F8FAFC;border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
 .kpi .l{font-size:10px;font-weight:600;text-transform:uppercase;color:var(--txm);letter-spacing:.06em}
 .kpi .v{font-size:22px;font-weight:700;color:var(--n);margin-top:4px}
-.log{background:#0F2447;color:#B8C5D9;padding:14px 16px;border-radius:8px;font-family:'SF Mono',Consolas,monospace;font-size:11.5px;max-height:260px;overflow-y:auto;margin-top:14px;white-space:pre-wrap;line-height:1.5}
+.log{background:#111111;color:#B8C5D9;padding:14px 16px;border-radius:8px;font-family:'SF Mono',Consolas,monospace;font-size:11.5px;max-height:260px;overflow-y:auto;margin-top:14px;white-space:pre-wrap;line-height:1.5}
 .log .ok{color:#34D399}
 .log .err{color:#F87171}
 .log .info{color:#93C5FD}
@@ -74,14 +74,14 @@ button.pu{background:var(--roxo)}
 </head>
 <body>
 <header>
-  <div><h1>Importar Dados Â· Grupo Cavalcante</h1><div class="sub">3 tipos independentes Â· XLSX / OFX / PDF Â· UP380 UpCard</div></div>
+  <div><h1>Importar Dados Â· Grupo Atacado Sul (Demo)</h1><div class="sub">3 tipos independentes Â· XLSX / OFX / PDF Â· AuditSystem AuditSystem</div></div>
   <a href="dashboard.html">â† Voltar ao Dashboard</a>
 </header>
 
 <main>
 <div class="intro">
   <h2>Envie por tipo â€” cada seÃ§Ã£o grava numa tabela diferente do banco</h2>
-  <p>1ï¸âƒ£ <strong>Vendas Rede</strong> vira <code>upcard.vendas</code> Â· 2ï¸âƒ£ <strong>Recebimentos Rede</strong> vira <code>upcard.recebimentos</code> Â· 3ï¸âƒ£ <strong>Extrato ItaÃº</strong> vira <code>upcard.extrato_bancario</code>. Cada arquivo tem SHA-256 anti-duplicaÃ§Ã£o â€” pode reenviar sem risco. Nomes trocados/errados nos arquivos sÃ£o detectados pelo CONTEÃšDO (nÂº da conta ou nÃºmero EC).</p>
+  <p>1ï¸âƒ£ <strong>Vendas Rede</strong> vira <code>AuditSystem.vendas</code> Â· 2ï¸âƒ£ <strong>Recebimentos Rede</strong> vira <code>AuditSystem.recebimentos</code> Â· 3ï¸âƒ£ <strong>Extrato ItaÃº</strong> vira <code>AuditSystem.extrato_bancario</code>. Cada arquivo tem SHA-256 anti-duplicaÃ§Ã£o â€” pode reenviar sem risco. Nomes trocados/errados nos arquivos sÃ£o detectados pelo CONTEÃšDO (nÂº da conta ou nÃºmero EC).</p>
 </div>
 
 <!-- SEÃ‡ÃƒO 1: VENDAS -->
@@ -89,7 +89,7 @@ button.pu{background:var(--roxo)}
   <div class="sec-h">
     <div class="sec-h-l">
       <span class="num">1</span>
-      <div><h3>RelatÃ³rio de Vendas Rede</h3><p class="sub">Arquivos: <code>RELATORIO DE VENDAS ... .xlsx</code> Â· uma parcela = uma venda Â· grava em <code>upcard.vendas</code></p></div>
+      <div><h3>RelatÃ³rio de Vendas Rede</h3><p class="sub">Arquivos: <code>RELATORIO DE VENDAS ... .xlsx</code> Â· uma parcela = uma venda Â· grava em <code>AuditSystem.vendas</code></p></div>
     </div>
     <span class="cnt" id="cntV">0 arquivos</span>
   </div>
@@ -97,7 +97,7 @@ button.pu{background:var(--roxo)}
     <div id="dropV" class="drop" onclick="document.getElementById('fiV').click()">
       <div class="ic">ðŸ§¾</div>
       <p class="big">Clique ou arraste os XLSX de VENDAS</p>
-      <p class="small">Um arquivo por empresa e perÃ­odo. Split automÃ¡tico para Cavalcante Matriz/Filial pela coluna estabelecimento.</p>
+      <p class="small">Um arquivo por empresa e perÃ­odo. Split automÃ¡tico para Atacado Sul (Demo)/Filial pela coluna estabelecimento.</p>
       <input type="file" id="fiV" multiple accept=".xlsx">
     </div>
     <div id="filesV" class="files hidden"><table><thead><tr><th>Arquivo</th><th>Empresa Detectada</th><th class="r">Tamanho</th><th class="r">AÃ§Ã£o</th></tr></thead><tbody id="tblV"></tbody></table></div>
@@ -113,7 +113,7 @@ button.pu{background:var(--roxo)}
   <div class="sec-h">
     <div class="sec-h-l">
       <span class="num" style="background:var(--ok)">2</span>
-      <div><h3>RelatÃ³rio de Recebimentos Rede</h3><p class="sub">Arquivos: <code>RELATORIO DE RECEBIMENTO ... .xlsx</code> Â· agenda de pagamentos Â· grava em <code>upcard.recebimentos</code></p></div>
+      <div><h3>RelatÃ³rio de Recebimentos Rede</h3><p class="sub">Arquivos: <code>RELATORIO DE RECEBIMENTO ... .xlsx</code> Â· agenda de pagamentos Â· grava em <code>AuditSystem.recebimentos</code></p></div>
     </div>
     <span class="cnt" id="cntR" style="background:var(--ok)">0 arquivos</span>
   </div>
@@ -137,7 +137,7 @@ button.pu{background:var(--roxo)}
   <div class="sec-h">
     <div class="sec-h-l">
       <span class="num" style="background:var(--roxo)">3</span>
-      <div><h3>Extrato BancÃ¡rio ItaÃº</h3><p class="sub">Arquivos: <code>EXTRATO ... .xlsx / .ofx / .pdf</code> Â· lanÃ§amentos da conta corrente Â· grava em <code>upcard.extrato_bancario</code></p></div>
+      <div><h3>Extrato BancÃ¡rio ItaÃº</h3><p class="sub">Arquivos: <code>EXTRATO ... .xlsx / .ofx / .pdf</code> Â· lanÃ§amentos da conta corrente Â· grava em <code>AuditSystem.extrato_bancario</code></p></div>
     </div>
     <span class="cnt" id="cntE" style="background:var(--roxo)">0 arquivos</span>
   </div>
@@ -174,14 +174,14 @@ button.pu{background:var(--roxo)}
 
 <script>
 // ==================== INFRA REUTILIZADA DO upload.html ====================
-var U='https://YOUR_PROJECT.supabase.co';
-var B=U+'/functions/v1/bulk_upsert';
-var A='YOUR_SUPABASE_ANON_KEY';
+var U='';
+var B='';
+var A='DEMO_MODE';
 var H={'Authorization':'Bearer '+A,'apikey':A,'Content-Type':'application/json'};
-var C={"ATACADAO CENTRO":"aab4bcc3-9fae-4100-952b-cc10589e5941","HD PRODUTOS ALIMENTICI":"5bf2f77d-40c7-4515-b0a1-307759fc0729","COM CAVALCANTE":"c890e331-9dc4-415d-94a0-0a1692e706e8","GENILDA OLIVEIRA":"c7f0ff5b-65d1-4abc-8229-3e9f2fad307d"};
-var EC={96520108:C["ATACADAO CENTRO"],90701283:C["HD PRODUTOS ALIMENTICI"],33598940:C["COM CAVALCANTE"],84724293:C["COM CAVALCANTE"],87386720:C["COM CAVALCANTE"],94031932:C["GENILDA OLIVEIRA"]};
-var CONTAS_POR_NUM={"0098977-6":"29210c8b-f58b-4079-b153-68c2d34e5857","0099341-4":"be883783-85ee-49b2-b7eb-f3d6c08144f6","0073542-7":"1fa4360f-ae66-4459-b03e-41a078228cf1","0099467-7":"0a1aa12f-06b2-418d-afb5-c86f8ecdf9b6"};
-var CONTAS={"ATACADAO CENTRO":"29210c8b-f58b-4079-b153-68c2d34e5857","HD PRODUTOS ALIMENTICI":"be883783-85ee-49b2-b7eb-f3d6c08144f6","COM CAVALCANTE":"1fa4360f-ae66-4459-b03e-41a078228cf1","GENILDA OLIVEIRA":"0a1aa12f-06b2-418d-afb5-c86f8ecdf9b6"};
+var C={"MATRIZ CENTRO":"demo-emp-1","FILIAL NORTE":"demo-emp-2","ATACADO SUL":"demo-emp-3","FILIAL DEMO":"demo-emp-3"};
+var EC={10000001:C["MATRIZ CENTRO"],10000002:C["FILIAL NORTE"],10000003:C["ATACADO SUL"],10000004:C["ATACADO SUL"],10000005:C["ATACADO SUL"],10000006:C["FILIAL DEMO"]};
+var CONTAS_POR_NUM={"10001-1":"acc-demo-1","10002-2":"acc-demo-2","10003-3":"acc-demo-3","10004-4":"acc-demo-3"};
+var CONTAS={"MATRIZ CENTRO":"acc-demo-1","FILIAL NORTE":"acc-demo-2","ATACADO SUL":"acc-demo-3","FILIAL DEMO":"acc-demo-3"};
 var BD={"VR":"89cd9978-ecbf-4336-9310-d8c2c917285c","Elo":"bf1d61df-4552-416e-9464-f66db0e76ef7","PIX":"0a7eee3c-9f5b-4574-b17e-bdcd6b76a85a","Amex":"0221e447-6b93-4b2c-b51c-8f14303e6da7","Visa":"4ebecd24-7db1-46cf-99dc-27f1d394c620","Alelo":"92c18e55-2f4a-463b-b847-76e187fd7483","Cabal":"9a4dc565-7ece-4bb6-88e5-c4edf640fbff","Outros":"75cfd724-3858-438b-8aa1-abfba770bf0b","Pluxee":"9ee96b0a-cce2-4f71-a9b1-368222945984","Ticket":"8219a22e-1bf0-454f-8959-c8dc6593d848","Sicredi":"98c5d546-6b92-46c1-8325-2182c6f899d3","Sorocred":"3b7479eb-a650-486f-90e8-55219203e57b","Hipercard":"6f474418-68a2-4128-8355-d443849d6e07","Mastercard":"119efedf-ac78-45be-97d9-e082264be6ea"};
 var MD={"PIX":"ddde29fd-3bb1-4c93-983c-3c0e6722a0e7","Outros":"583d750e-f164-4c89-be21-a72a1ac135fb","Debito":"34a88a43-e742-42b5-915b-7f471916dde0","Voucher":"757a540f-5100-47da-9f39-0afb9517d1f3","CreditoVista":"3f6a6e14-8d87-4012-9f47-0ab019ae292c","P2":"9106b19e-c5e1-4946-97e3-76b208d117a1","P3":"aae44517-f703-469c-beee-3e9d3cc7879c","P4":"a9719331-9cc2-486a-afbe-68fe84f56a6c","P5":"9bb178f6-15c7-4e55-b138-b3be4d8af4b9","P6":"1a58bdc3-1f85-4508-869e-2318ec04a4b0","P7":"9954bb91-9922-4907-910f-099da6269582","P8":"f44262de-3546-49f0-84df-d435ff7f5bea","P9":"7dceb156-85a4-460b-ab3a-fd247c81236f","P10":"b851b799-13dd-46c4-8e67-2dee9292e096","P11":"21f6a144-1aae-4e43-af49-e432174bacb7","P12":"7dd7181c-4276-4acb-97e7-04697e06f2a2"};
 
@@ -191,34 +191,34 @@ function fmt(n){return(n||0).toLocaleString('pt-BR')}
 function detectEmpresa(name){
   // Normaliza: remove acentos + upper
   var n = name.normalize('NFD').replace(/[Ì€-Í¯]/g,'').toUpperCase();
-  var temCaval = n.indexOf('CAVALCANTE')>=0 || n.indexOf('CAVAL')>=0;
-  var temGenilda = n.indexOf('GENILDA')>=0;
-  var temAtacadao = n.indexOf('ATACADAO')>=0;
+  var temCaval = n.indexOf('Atacado Sul (Demo)')>=0 || n.indexOf('CAVAL')>=0;
+  var temFILIAL = n.indexOf('FILIAL')>=0;
+  var temMATRIZ = n.indexOf('MATRIZ')>=0;
   var temHD = n.indexOf('H D')>=0 || n.indexOf('HD PROD')>=0 || n.indexOf('H.D')>=0 || /\bHD\b/.test(n);
   var temMatriz = n.indexOf('MATRIZ')>=0;
   var temFilial = n.indexOf('FILIAL')>=0;
 
   // 1) MULTI (dois ou mais nomes juntos) â†’ split pela coluna EC
   var alvos = 0;
-  if(temAtacadao) alvos++;
+  if(temMATRIZ) alvos++;
   if(temHD) alvos++;
-  if(temCaval && !temMatriz && !temFilial) alvos++; // "CAVALCANTE" genÃ©rico conta
-  if(temGenilda) alvos++;
+  if(temCaval && !temMatriz && !temFilial) alvos++; // "Atacado Sul (Demo)" genÃ©rico conta
+  if(temFILIAL) alvos++;
   if(alvos >= 2) return 'CAV'; // dois ou mais mencionados = split multi-EC
 
   // 2) Individuais
-  if(temAtacadao) return 'ATACADAO CENTRO';
-  if(temHD) return 'HD PRODUTOS ALIMENTICI';
-  if(temMatriz && temCaval) return 'COM CAVALCANTE'; // Matriz especÃ­fica
-  if(temFilial && temCaval) return 'GENILDA OLIVEIRA'; // Filial = conta Genilda
-  if(temGenilda) return 'GENILDA OLIVEIRA';
-  if(temCaval) return 'CAV'; // CAVALCANTE isolado = split
+  if(temMATRIZ) return 'MATRIZ CENTRO';
+  if(temHD) return 'FILIAL NORTE';
+  if(temMatriz && temCaval) return 'ATACADO SUL'; // Matriz especÃ­fica
+  if(temFilial && temCaval) return 'FILIAL DEMO'; // Filial = conta FILIAL
+  if(temFILIAL) return 'FILIAL DEMO';
+  if(temCaval) return 'CAV'; // Atacado Sul (Demo) isolado = split
 
   // 3) Extratos antigos por loja
-  if(n.indexOf('LOJA 1')>=0) return 'ATACADAO CENTRO';
-  if(n.indexOf('LOJA 2')>=0) return 'HD PRODUTOS ALIMENTICI';
-  if(n.indexOf('LOJA 3')>=0) return 'COM CAVALCANTE';
-  if(n.indexOf('LOJA 4')>=0) return 'GENILDA OLIVEIRA';
+  if(n.indexOf('LOJA 1')>=0) return 'MATRIZ CENTRO';
+  if(n.indexOf('LOJA 2')>=0) return 'FILIAL NORTE';
+  if(n.indexOf('LOJA 3')>=0) return 'ATACADO SUL';
+  if(n.indexOf('LOJA 4')>=0) return 'FILIAL DEMO';
 
   // 4) PrevisÃ£o consolidada
   if(n.indexOf('PREVISAO')>=0) return 'CAV';
@@ -365,7 +365,7 @@ var CF={
   extratos:{table:'extrato_bancario',oc:'conta_id,fitid',bld:null}
 };
 
-function labelEmpresa(emp){var map={"ATACADAO CENTRO":"AtacadÃ£o Centro","HD PRODUTOS ALIMENTICI":"HD Produtos","COM CAVALCANTE":"Cavalcante Matriz","GENILDA OLIVEIRA":"Genilda Oliveira (Filial)","CAV":"Cavalcante (split multi-EC)"};return map[emp]||emp;}
+function labelEmpresa(emp){var map={"MATRIZ CENTRO":"AtacadÃ£o Centro","FILIAL NORTE":"Filial Norte (Demo)","ATACADO SUL":"Atacado Sul (Demo)","FILIAL DEMO":"FILIAL DEMO (Filial)","CAV":"Atacado Sul (Demo)"};return map[emp]||emp;}
 
 function addFiles(secao, fs){
   var accept = secao==='extratos' ? /\.(xlsx|ofx|pdf|txt)$/i : /\.xlsx$/i;
@@ -527,4 +527,6 @@ window.enviarSecao = enviarSecao;
 </script>
 </body>
 </html>
+
+
 
