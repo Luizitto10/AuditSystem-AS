@@ -1,0 +1,530 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Importar Dados - Cavalcante Â· UpCard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
+<style>
+:root{--o:#F08020;--o1:#FDEBD9;--n:#0F2447;--n2:#1E3A6B;--bg:#F5F7FA;--bd:#E5E7EB;--tx:#0F172A;--txm:#475569;--ok:#10B981;--er:#EF4444;--wn:#F59E0B;--roxo:#9333EA}
+*{box-sizing:border-box}
+body{font-family:Poppins,system-ui,sans-serif;margin:0;background:var(--bg);color:var(--tx);font-size:14px}
+header{background:var(--n);color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:20px;font-weight:700}
+header .sub{font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+header a{color:#fff;background:rgba(255,255,255,.12);padding:8px 16px;border-radius:8px;font-size:12.5px;text-decoration:none;font-weight:600;transition:.2s}
+header a:hover{background:var(--o)}
+main{max-width:1240px;margin:0 auto;padding:28px}
+.intro{background:linear-gradient(135deg,#FEF9F3,#FDEBD9);border:1px solid #FDD6A8;border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.intro h2{margin:0 0 6px;color:var(--n);font-size:20px;font-weight:700}
+.intro p{margin:6px 0 0;color:var(--txm);font-size:13.5px;line-height:1.6}
+.sec{background:#fff;border:1px solid var(--bd);border-radius:14px;margin-bottom:20px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.sec-h{padding:18px 24px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.sec-h-l{display:flex;align-items:center;gap:14px}
+.sec-h .num{width:34px;height:34px;background:var(--o);color:#fff;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.sec-h h3{margin:0;font-size:17px;font-weight:700;color:var(--n)}
+.sec-h .sub{margin:2px 0 0;font-size:12px;color:var(--txm)}
+.sec-h .cnt{background:var(--n);color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.sec-body{padding:20px 24px}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:34px 20px;text-align:center;background:#FBFBFD;cursor:pointer;transition:all .2s}
+.drop:hover, .drop.hv{border-color:var(--o);background:var(--o1)}
+.drop .ic{font-size:28px;line-height:1;margin-bottom:8px}
+.drop p{margin:6px 0;color:var(--txm)}
+.drop .big{font-weight:600;color:var(--n);font-size:14px}
+.drop .small{font-size:11.5px;color:var(--txm);margin-top:6px}
+input[type=file]{display:none}
+.files{margin-top:16px}
+.files table{width:100%;border-collapse:collapse;font-size:13px}
+.files th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:#fff;background:var(--n);text-transform:uppercase;letter-spacing:.06em}
+.files td{padding:10px 12px;border-bottom:1px solid var(--bd)}
+.files tr:nth-child(even) td{background:#FAFBFC}
+.tag{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.tag-p{background:#FEF3C7;color:#B45309}
+.tag-o{background:#D1FAE5;color:#047857}
+.tag-e{background:#FEE2E2;color:#B91C1C}
+.tag-d{background:#E0E7FF;color:#3730A3}
+.r{text-align:right}
+button{background:var(--n);color:#fff;border:0;padding:12px 24px;border-radius:10px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+button:hover:not(:disabled){background:var(--n2);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button.p{background:var(--o)}
+button.p:hover:not(:disabled){background:#D96F1C}
+button.pu{background:var(--roxo)}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed var(--bd)}
+.actions .note{color:var(--txm);font-size:12px}
+.progress-outer{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:20px 24px;margin-top:24px}
+.progress-outer h3{margin:0 0 14px;color:var(--n);font-size:16px}
+.pb{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin-bottom:12px}
+.pf{height:100%;background:linear-gradient(90deg,var(--o),#F5A855);width:0;transition:width .3s}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.kpi{background:#F8FAFC;border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:10px;font-weight:600;text-transform:uppercase;color:var(--txm);letter-spacing:.06em}
+.kpi .v{font-size:22px;font-weight:700;color:var(--n);margin-top:4px}
+.log{background:#0F2447;color:#B8C5D9;padding:14px 16px;border-radius:8px;font-family:'SF Mono',Consolas,monospace;font-size:11.5px;max-height:260px;overflow-y:auto;margin-top:14px;white-space:pre-wrap;line-height:1.5}
+.log .ok{color:#34D399}
+.log .err{color:#F87171}
+.log .info{color:#93C5FD}
+.hidden{display:none}
+.envio-status table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.envio-status th{background:var(--n);color:#fff;padding:9px 12px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase}
+.envio-status td{padding:9px 12px;border-bottom:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Importar Dados Â· Grupo Cavalcante</h1><div class="sub">3 tipos independentes Â· XLSX / OFX / PDF Â· UP380 UpCard</div></div>
+  <a href="dashboard.html">â† Voltar ao Dashboard</a>
+</header>
+
+<main>
+<div class="intro">
+  <h2>Envie por tipo â€” cada seÃ§Ã£o grava numa tabela diferente do banco</h2>
+  <p>1ï¸âƒ£ <strong>Vendas Rede</strong> vira <code>upcard.vendas</code> Â· 2ï¸âƒ£ <strong>Recebimentos Rede</strong> vira <code>upcard.recebimentos</code> Â· 3ï¸âƒ£ <strong>Extrato ItaÃº</strong> vira <code>upcard.extrato_bancario</code>. Cada arquivo tem SHA-256 anti-duplicaÃ§Ã£o â€” pode reenviar sem risco. Nomes trocados/errados nos arquivos sÃ£o detectados pelo CONTEÃšDO (nÂº da conta ou nÃºmero EC).</p>
+</div>
+
+<!-- SEÃ‡ÃƒO 1: VENDAS -->
+<div class="sec">
+  <div class="sec-h">
+    <div class="sec-h-l">
+      <span class="num">1</span>
+      <div><h3>RelatÃ³rio de Vendas Rede</h3><p class="sub">Arquivos: <code>RELATORIO DE VENDAS ... .xlsx</code> Â· uma parcela = uma venda Â· grava em <code>upcard.vendas</code></p></div>
+    </div>
+    <span class="cnt" id="cntV">0 arquivos</span>
+  </div>
+  <div class="sec-body">
+    <div id="dropV" class="drop" onclick="document.getElementById('fiV').click()">
+      <div class="ic">ðŸ§¾</div>
+      <p class="big">Clique ou arraste os XLSX de VENDAS</p>
+      <p class="small">Um arquivo por empresa e perÃ­odo. Split automÃ¡tico para Cavalcante Matriz/Filial pela coluna estabelecimento.</p>
+      <input type="file" id="fiV" multiple accept=".xlsx">
+    </div>
+    <div id="filesV" class="files hidden"><table><thead><tr><th>Arquivo</th><th>Empresa Detectada</th><th class="r">Tamanho</th><th class="r">AÃ§Ã£o</th></tr></thead><tbody id="tblV"></tbody></table></div>
+    <div class="actions">
+      <span class="note" id="noteV">Nenhum arquivo carregado ainda.</span>
+      <button id="btnV" class="p" disabled onclick="enviarSecao('vendas')">â–¶ Enviar VENDAS</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEÃ‡ÃƒO 2: RECEBIMENTOS -->
+<div class="sec">
+  <div class="sec-h">
+    <div class="sec-h-l">
+      <span class="num" style="background:var(--ok)">2</span>
+      <div><h3>RelatÃ³rio de Recebimentos Rede</h3><p class="sub">Arquivos: <code>RELATORIO DE RECEBIMENTO ... .xlsx</code> Â· agenda de pagamentos Â· grava em <code>upcard.recebimentos</code></p></div>
+    </div>
+    <span class="cnt" id="cntR" style="background:var(--ok)">0 arquivos</span>
+  </div>
+  <div class="sec-body">
+    <div id="dropR" class="drop" onclick="document.getElementById('fiR').click()">
+      <div class="ic">ðŸ“…</div>
+      <p class="big">Clique ou arraste os XLSX de RECEBIMENTOS</p>
+      <p class="small">Aceita tambÃ©m os arquivos "RELATORIO DE PREVISÃƒO DE RECEBIMENTO" (agenda futura). Ambos sÃ£o importados como recebimento previsto.</p>
+      <input type="file" id="fiR" multiple accept=".xlsx">
+    </div>
+    <div id="filesR" class="files hidden"><table><thead><tr><th>Arquivo</th><th>Empresa Detectada</th><th class="r">Tamanho</th><th class="r">AÃ§Ã£o</th></tr></thead><tbody id="tblR"></tbody></table></div>
+    <div class="actions">
+      <span class="note" id="noteR">Nenhum arquivo carregado ainda.</span>
+      <button id="btnR" class="p" disabled onclick="enviarSecao('recebimentos')">â–¶ Enviar RECEBIMENTOS</button>
+    </div>
+  </div>
+</div>
+
+<!-- SEÃ‡ÃƒO 3: EXTRATOS -->
+<div class="sec">
+  <div class="sec-h">
+    <div class="sec-h-l">
+      <span class="num" style="background:var(--roxo)">3</span>
+      <div><h3>Extrato BancÃ¡rio ItaÃº</h3><p class="sub">Arquivos: <code>EXTRATO ... .xlsx / .ofx / .pdf</code> Â· lanÃ§amentos da conta corrente Â· grava em <code>upcard.extrato_bancario</code></p></div>
+    </div>
+    <span class="cnt" id="cntE" style="background:var(--roxo)">0 arquivos</span>
+  </div>
+  <div class="sec-body">
+    <div id="dropE" class="drop" onclick="document.getElementById('fiE').click()">
+      <div class="ic">ðŸ¦</div>
+      <p class="big">Clique ou arraste os EXTRATOS ItaÃº (XLSX / OFX / PDF)</p>
+      <p class="small">A conta Ã© identificada pelo nÃºmero lido dentro do arquivo (linha "Conta:"), nÃ£o pelo nome. Meses de qualquer perÃ­odo â€” Rede recebido, PIX, transferÃªncias, boletos, TED â€” tudo classificado automaticamente.</p>
+      <input type="file" id="fiE" multiple accept=".xlsx,.ofx,.pdf,.txt">
+    </div>
+    <div id="filesE" class="files hidden"><table><thead><tr><th>Arquivo</th><th>Formato</th><th>Conta Detectada</th><th class="r">Tamanho</th><th class="r">AÃ§Ã£o</th></tr></thead><tbody id="tblE"></tbody></table></div>
+    <div class="actions">
+      <span class="note" id="noteE">Nenhum arquivo carregado ainda.</span>
+      <button id="btnE" class="pu" disabled onclick="enviarSecao('extratos')">â–¶ Enviar EXTRATOS</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTADO DO ENVIO -->
+<div id="envio" class="progress-outer hidden">
+  <h3>ðŸ“Š Progresso do envio</h3>
+  <div class="pb"><div id="progress" class="pf"></div></div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">Arquivos processados</div><div class="v" id="kFile">0</div></div>
+    <div class="kpi"><div class="l">Linhas novas</div><div class="v" id="kNew" style="color:var(--ok)">0</div></div>
+    <div class="kpi"><div class="l">Linhas duplicadas</div><div class="v" id="kDup">0</div></div>
+    <div class="kpi"><div class="l">Erros</div><div class="v" id="kErr" style="color:var(--er)">0</div></div>
+  </div>
+  <div class="envio-status" id="envioTbl"></div>
+  <div class="log" id="log"></div>
+</div>
+
+</main>
+
+<script>
+// ==================== INFRA REUTILIZADA DO upload.html ====================
+var U='https://YOUR_PROJECT.supabase.co';
+var B=U+'/functions/v1/bulk_upsert';
+var A='YOUR_SUPABASE_ANON_KEY';
+var H={'Authorization':'Bearer '+A,'apikey':A,'Content-Type':'application/json'};
+var C={"ATACADAO CENTRO":"aab4bcc3-9fae-4100-952b-cc10589e5941","HD PRODUTOS ALIMENTICI":"5bf2f77d-40c7-4515-b0a1-307759fc0729","COM CAVALCANTE":"c890e331-9dc4-415d-94a0-0a1692e706e8","GENILDA OLIVEIRA":"c7f0ff5b-65d1-4abc-8229-3e9f2fad307d"};
+var EC={96520108:C["ATACADAO CENTRO"],90701283:C["HD PRODUTOS ALIMENTICI"],33598940:C["COM CAVALCANTE"],84724293:C["COM CAVALCANTE"],87386720:C["COM CAVALCANTE"],94031932:C["GENILDA OLIVEIRA"]};
+var CONTAS_POR_NUM={"0098977-6":"29210c8b-f58b-4079-b153-68c2d34e5857","0099341-4":"be883783-85ee-49b2-b7eb-f3d6c08144f6","0073542-7":"1fa4360f-ae66-4459-b03e-41a078228cf1","0099467-7":"0a1aa12f-06b2-418d-afb5-c86f8ecdf9b6"};
+var CONTAS={"ATACADAO CENTRO":"29210c8b-f58b-4079-b153-68c2d34e5857","HD PRODUTOS ALIMENTICI":"be883783-85ee-49b2-b7eb-f3d6c08144f6","COM CAVALCANTE":"1fa4360f-ae66-4459-b03e-41a078228cf1","GENILDA OLIVEIRA":"0a1aa12f-06b2-418d-afb5-c86f8ecdf9b6"};
+var BD={"VR":"89cd9978-ecbf-4336-9310-d8c2c917285c","Elo":"bf1d61df-4552-416e-9464-f66db0e76ef7","PIX":"0a7eee3c-9f5b-4574-b17e-bdcd6b76a85a","Amex":"0221e447-6b93-4b2c-b51c-8f14303e6da7","Visa":"4ebecd24-7db1-46cf-99dc-27f1d394c620","Alelo":"92c18e55-2f4a-463b-b847-76e187fd7483","Cabal":"9a4dc565-7ece-4bb6-88e5-c4edf640fbff","Outros":"75cfd724-3858-438b-8aa1-abfba770bf0b","Pluxee":"9ee96b0a-cce2-4f71-a9b1-368222945984","Ticket":"8219a22e-1bf0-454f-8959-c8dc6593d848","Sicredi":"98c5d546-6b92-46c1-8325-2182c6f899d3","Sorocred":"3b7479eb-a650-486f-90e8-55219203e57b","Hipercard":"6f474418-68a2-4128-8355-d443849d6e07","Mastercard":"119efedf-ac78-45be-97d9-e082264be6ea"};
+var MD={"PIX":"ddde29fd-3bb1-4c93-983c-3c0e6722a0e7","Outros":"583d750e-f164-4c89-be21-a72a1ac135fb","Debito":"34a88a43-e742-42b5-915b-7f471916dde0","Voucher":"757a540f-5100-47da-9f39-0afb9517d1f3","CreditoVista":"3f6a6e14-8d87-4012-9f47-0ab019ae292c","P2":"9106b19e-c5e1-4946-97e3-76b208d117a1","P3":"aae44517-f703-469c-beee-3e9d3cc7879c","P4":"a9719331-9cc2-486a-afbe-68fe84f56a6c","P5":"9bb178f6-15c7-4e55-b138-b3be4d8af4b9","P6":"1a58bdc3-1f85-4508-869e-2318ec04a4b0","P7":"9954bb91-9922-4907-910f-099da6269582","P8":"f44262de-3546-49f0-84df-d435ff7f5bea","P9":"7dceb156-85a4-460b-ab3a-fd247c81236f","P10":"b851b799-13dd-46c4-8e67-2dee9292e096","P11":"21f6a144-1aae-4e43-af49-e432174bacb7","P12":"7dd7181c-4276-4acb-97e7-04697e06f2a2"};
+
+function $(id){return document.getElementById(id)}
+function log(m,c){c=c||'';var e=$('log');var l=document.createElement('div');if(c)l.className=c;l.textContent=new Date().toLocaleTimeString('pt-BR')+'  '+m;e.appendChild(l);e.scrollTop=e.scrollHeight}
+function fmt(n){return(n||0).toLocaleString('pt-BR')}
+function detectEmpresa(name){
+  // Normaliza: remove acentos + upper
+  var n = name.normalize('NFD').replace(/[Ì€-Í¯]/g,'').toUpperCase();
+  var temCaval = n.indexOf('CAVALCANTE')>=0 || n.indexOf('CAVAL')>=0;
+  var temGenilda = n.indexOf('GENILDA')>=0;
+  var temAtacadao = n.indexOf('ATACADAO')>=0;
+  var temHD = n.indexOf('H D')>=0 || n.indexOf('HD PROD')>=0 || n.indexOf('H.D')>=0 || /\bHD\b/.test(n);
+  var temMatriz = n.indexOf('MATRIZ')>=0;
+  var temFilial = n.indexOf('FILIAL')>=0;
+
+  // 1) MULTI (dois ou mais nomes juntos) â†’ split pela coluna EC
+  var alvos = 0;
+  if(temAtacadao) alvos++;
+  if(temHD) alvos++;
+  if(temCaval && !temMatriz && !temFilial) alvos++; // "CAVALCANTE" genÃ©rico conta
+  if(temGenilda) alvos++;
+  if(alvos >= 2) return 'CAV'; // dois ou mais mencionados = split multi-EC
+
+  // 2) Individuais
+  if(temAtacadao) return 'ATACADAO CENTRO';
+  if(temHD) return 'HD PRODUTOS ALIMENTICI';
+  if(temMatriz && temCaval) return 'COM CAVALCANTE'; // Matriz especÃ­fica
+  if(temFilial && temCaval) return 'GENILDA OLIVEIRA'; // Filial = conta Genilda
+  if(temGenilda) return 'GENILDA OLIVEIRA';
+  if(temCaval) return 'CAV'; // CAVALCANTE isolado = split
+
+  // 3) Extratos antigos por loja
+  if(n.indexOf('LOJA 1')>=0) return 'ATACADAO CENTRO';
+  if(n.indexOf('LOJA 2')>=0) return 'HD PRODUTOS ALIMENTICI';
+  if(n.indexOf('LOJA 3')>=0) return 'COM CAVALCANTE';
+  if(n.indexOf('LOJA 4')>=0) return 'GENILDA OLIVEIRA';
+
+  // 4) PrevisÃ£o consolidada
+  if(n.indexOf('PREVISAO')>=0) return 'CAV';
+
+  return null;
+}
+async function sha(buf){var h=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+function nm(mod,parc){var m=String(mod||'').toLowerCase().trim();var p=parseInt(parc)||1;if(m.indexOf('pix')>=0)return'PIX';if(m==='credito'||m==='crÃ©dito'){if(p>1){var mp=Math.min(p,12);return MD['P'+mp]?'P'+mp:'CreditoVista'}return'CreditoVista'}if(m==='debito'||m==='dÃ©bito')return'Debito';if(m==='voucher')return'Voucher';return'Outros'}
+function nb(b,mod){if(String(mod||'').toLowerCase().indexOf('pix')>=0)return'PIX';var s=String(b||'').trim();if(!s||s==='-'||s.toLowerCase()==='nan')return'Outros';var sb={"Master":"Mastercard","MasterCard":"Mastercard","MASTERCARD":"Mastercard","VISA":"Visa","ELO":"Elo","AMEX":"Amex","American Express":"Amex","Vero":"Outros","Verocheque":"Outros"};return sb[s]||s}
+function isD(v){if(!v)return null;if(v instanceof Date)return v.toISOString().slice(0,10);var s=String(v).trim();var p=s.split('/');if(p.length===3&&p[0].length<=2&&p[2].length===4)return p[2]+'-'+(p[1].length<2?'0'+p[1]:p[1])+'-'+(p[0].length<2?'0'+p[0]:p[0]);if(s.length>=10&&s.charAt(4)==='-'&&s.charAt(7)==='-')return s.slice(0,10);return null}
+function isT(v){if(!v)return null;if(v instanceof Date)return v.toISOString().slice(11,19);var s=String(v);var p=s.split(':');if(p.length>=2)return(p[0].length<2?'0'+p[0]:p[0])+':'+p[1]+':'+((p[2]||'00').slice(0,2));return null}
+function num(v){if(v==null)return 0;if(typeof v==='number')return isNaN(v)?0:v;var s=String(v).replace(/Â /g,' ').trim();while(s.indexOf('R$')>=0)s=s.split('R$').join('');s=s.split(' ').join('');if(!s||s==='-')return 0;if(s.indexOf(',')>=0&&(s.indexOf('.')<0||s.lastIndexOf('.')<s.lastIndexOf(',')))s=s.split('.').join('').split(',').join('.');var n=parseFloat(s);return isNaN(n)?0:n}
+function midByMod(mod){return MD[mod]||MD['Outros']}
+function readS(wb,want){var t=wb.SheetNames.find(function(n){return n.toLowerCase().indexOf(want)>=0})||wb.SheetNames[0];return XLSX.utils.sheet_to_json(wb.Sheets[t],{range:1,defval:null,raw:false})}
+
+// Builders
+function bV(wb,emp){var rows=readS(wb,'venda');var seen={};var OK={aprovada:1,pago:1,'aprovada com cancelamento parcial':1};var out=[];var dups=0;for(var i=0;i<rows.length;i++){var r=rows[i];var dv=isD(r['data da venda']);if(!dv)continue;var st=String(r['status da venda']||'').toLowerCase().trim();if(!OK[st])continue;var nsu=String(r['NSU/CV']||'').trim();if(!nsu)continue;var p=parseInt(r['nÃºmero de parcelas'])||1;var ec=parseInt(r['nÃºmero do estabelecimento']);var cid=emp==='CAV'?EC[ec]:C[emp];if(!cid)continue;var k=cid+'|'+nsu+'|'+dv;if(seen[k]){dups++;continue;}seen[k]=1;var mn=nm(r['modalidade'],p);var bn=nb(r['bandeira'],r['modalidade']);out.push({cnpj_id:cid,data_venda:dv,data_caixa:dv,hora_venda:isT(r['hora da venda']),nsu_cv:nsu,status:st,bandeira_id:BD[bn]||BD['Outros'],modalidade_id:midByMod(mn),num_parcelas:p,valor_bruto:num(r['valor da venda original']),valor_mdr:num(r['valor MDR']),valor_liquido:num(r['valor lÃ­quido'])})}if(dups>0)log('  ! '+dups+' linhas duplicadas dentro do arquivo removidas','info');return{rows:out,lidas:rows.length,dupsInternas:dups}}
+function bR(wb,emp){var t=wb.SheetNames.find(function(n){return n.toLowerCase()==='pagamentos'})||wb.SheetNames[0];var rows=XLSX.utils.sheet_to_json(wb.Sheets[t],{range:1,defval:null,raw:false});var seen={};var out=[];var dups=0;for(var i=0;i<rows.length;i++){var r=rows[i];var dr=isD(r['data do recebimento']);if(!dr)continue;var nsu=String(r['NSU/CV']||'').trim();if(!nsu)continue;var p=parseInt(r['parcela'])||1;var ec=parseInt(r['estabelecimento']);var cid=emp==='CAV'?EC[ec]:C[emp];if(!cid)continue;var k=cid+'|'+nsu+'|'+p+'|'+dr;if(seen[k]){dups++;continue;}seen[k]=1;var mn=nm(r['modalidade'],p);var bn=nb(r['bandeira'],r['modalidade']);var neg=String(r['negociada']||'').trim();if(neg==='-')neg='';out.push({cnpj_id:cid,data_recebimento:dr,data_venda_original:isD(r['data original da venda']),nsu_cv:nsu,parcela:p,bandeira_id:BD[bn]||BD['Outros'],modalidade_id:midByMod(mn),valor_bruto:num(r['valor bruto da parcela original']),valor_mdr:num(r['valor MDR descontado']),valor_liquido:num(r['valor lÃ­quido da parcela']),banco_destino:String(r['banco']||'').trim().substring(0,80)||null,agencia_destino:String(r['agÃªncia']||r['agencia']||'').trim().substring(0,20)||null,conta_destino:String(r['conta-corrente']||'').trim().substring(0,20)||null,negociacao_tipo:neg.substring(0,30)||null})}if(dups>0)log('  ! '+dups+' linhas duplicadas dentro do arquivo removidas','info');return{rows:out,lidas:rows.length,dupsInternas:dups}}
+function bP(wb,emp){var t=wb.SheetNames.find(function(n){return n.toLowerCase().indexOf('futur')>=0})||wb.SheetNames[0];var rows=XLSX.utils.sheet_to_json(wb.Sheets[t],{range:1,defval:null,raw:false});var seen={};var out=[];var dups=0;for(var i=0;i<rows.length;i++){var r=rows[i];var dp=isD(r['data prevista do recebimento']);if(!dp)continue;var nsu=String(r['NSU/CV']||'').trim();if(!nsu)continue;var p=parseInt(r['parcela'])||1;var ec=parseInt(r['estabelecimento']);var cid=emp==='CAV'?EC[ec]:C[emp];if(!cid)continue;var k=cid+'|'+nsu+'|'+p+'|'+dp;if(seen[k]){dups++;continue;}seen[k]=1;var mn=nm(r['modalidade'],p);var bn=nb(r['bandeira'],r['modalidade']);out.push({cnpj_id:cid,data_prevista:dp,data_venda_original:isD(r['data original da venda']),nsu_cv:nsu,parcela:p,bandeira_id:BD[bn]||BD['Outros'],modalidade_id:midByMod(mn),valor_bruto:num(r['valor bruto da parcela original']),valor_liquido:num(r['valor lÃ­quido da parcela'])})}if(dups>0)log('  ! '+dups+' linhas duplicadas dentro do arquivo removidas','info');return{rows:out,lidas:rows.length,dupsInternas:dups}}
+
+// Extrato: hash + parsers
+function shortHash(s){var h=0;s=String(s);for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0;}return Math.abs(h).toString(16);}
+function parseOFX(txt){var out=[];var blocks=txt.split(/<STMTTRN>/i).slice(1);for(var i=0;i<blocks.length;i++){var b=blocks[i];var end=b.indexOf('</STMTTRN>');if(end>=0)b=b.substring(0,end);function tag(t){var m=b.match(new RegExp('<'+t+'>([^<\\r\\n]*)','i'));return m?m[1].trim():null;}var dt=tag('DTPOSTED');var val=tag('TRNAMT');var mem=tag('MEMO')||tag('NAME');var fid=tag('FITID');if(!dt||val==null)continue;var d=dt.substring(0,8);var iso=d.substring(0,4)+'-'+d.substring(4,6)+'-'+d.substring(6,8);out.push({data:iso,descricao:mem||'',valor:parseFloat(val)||0,fitid:fid||null});}if(out.length<Math.max(1,blocks.length)){console.warn('[extrato] OFX: '+out.length+' transacoes extraidas de '+blocks.length+' blocos <STMTTRN> (texto: '+txt.length+' chars). Se blocks=0, o arquivo nao esta em OFX/SGML esperado ou o encoding quebrou.');}log('  . OFX: '+out.length+' transacoes em '+blocks.length+' blocos','info');return out;}
+async function parsePDF(buf){if(!window.pdfjsLib)throw new Error('pdf.js nao carregou');var pdf=await pdfjsLib.getDocument({data:buf}).promise;var full='';for(var p=1;p<=pdf.numPages;p++){var pg=await pdf.getPage(p);var tc=await pg.getTextContent();full+=tc.items.map(function(it){return it.str;}).join(' ')+'\n';}var out=[];var lines=full.split(/\n|(?=\d{2}\/\d{2}\/\d{4})/g);for(var i=0;i<lines.length;i++){var ln=lines[i].replace(/\s+/g,' ').trim();var m=ln.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(.+?)\s+(-?[\d.]+,\d{2})(\s*[DC])?/);if(!m)continue;var iso=m[3]+'-'+m[2]+'-'+m[1];var desc=m[4].trim();var raw=m[5].replace(/\./g,'').replace(',','.');var val=parseFloat(raw)||0;if(m[6]&&m[6].trim().toUpperCase()==='D')val=-Math.abs(val);if(m[6]&&m[6].trim().toUpperCase()==='C')val=Math.abs(val);if(val===0)continue;out.push({data:iso,descricao:desc,valor:val,fitid:null});}return out;}
+// ---- Normalizacao de cabecalho: minusculo, sem acento, sem NBSP, espacos colapsados
+function normHdr(x){return String(x==null?'':x).replace(/\u00A0/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+function isColData(h){return h==='data'||h==='dt.'||h==='dt movim'||h==='data mov'||h==='data lanc'||h==='data lancamento'||h==='data do lancamento';}
+function isColDesc(h){return h.indexOf('histor')>=0||h.indexOf('descri')>=0||h.indexOf('lancam')>=0||h==='memo';}
+// coluna de VALOR de verdade (aceita "valor", "valor r$", "valor (r$)", "valor da transacao")
+function isColVal(h){return /\bvalor\b/.test(h) && h.indexOf('saldo')<0;}
+function isColDeb(h){return h==='debito'||h==='debitos';}
+function isColCre(h){return h==='credito'||h==='creditos';}
+
+function parseXLSXExt(wb){
+  var best={out:[],sh:''};
+  for(var si=0;si<wb.SheetNames.length;si++){
+    var shn=wb.SheetNames[si];
+    var mat=XLSX.utils.sheet_to_json(wb.Sheets[shn],{header:1,defval:null,raw:false});
+    var attempt=parseSheet(mat,shn);
+    log('  . aba "'+shn+'": '+attempt.length+' transacoes','info');
+    if(attempt.length>best.out.length){best.out=attempt;best.sh=shn;}
+  }
+  if(!best.out.length) log('  ! XLSX: 0 transacoes extraidas - abra o console (F12) para o diagnostico de cabecalho','err');
+  else log('  . aba escolhida: "'+best.sh+'" ('+best.out.length+' transacoes)','info');
+  return best.out;
+}
+
+// Percorre TODOS os candidatos a cabecalho e aceita o primeiro que tenha coluna
+// de data E uma coluna de valor REAL (valor, ou debito/credito).
+// Antes, a deteccao aceitava "lancamento"/"historico" como se fosse valor: o
+// cabecalho era dado como valido, ci.val ficava -1 e todas as linhas eram
+// descartadas em silencio por "valor 0".
+function parseSheet(mat,shn){
+  var IGN=/^saldo|^total|^resumo|^\s*$/i;
+  var diag=[];
+  for(var r=0;r<Math.min(mat.length,50);r++){
+    var cols=(mat[r]||[]).map(normHdr);
+    var ci={data:-1,desc:-1,val:-1,deb:-1,cre:-1,tipo:-1,razao:-1,cpf:-1};
+    for(var c=0;c<cols.length;c++){
+      var h=cols[c]; if(!h) continue;
+      if(ci.data<0&&isColData(h))ci.data=c;
+      else if(ci.desc<0&&isColDesc(h))ci.desc=c;
+      else if(ci.val<0&&isColVal(h))ci.val=c;
+      else if(ci.deb<0&&isColDeb(h))ci.deb=c;
+      else if(ci.cre<0&&isColCre(h))ci.cre=c;
+      else if(ci.tipo<0&&(h==='tipo'||h==='d/c'||h==='sinal'))ci.tipo=c;
+      else if(ci.razao<0&&h.indexOf('razao social')>=0)ci.razao=c;
+      else if(ci.cpf<0&&(h.indexOf('cpf')>=0||h.indexOf('cnpj')>=0))ci.cpf=c;
+    }
+    if(ci.data<0) continue;
+    if(ci.val<0&&ci.deb<0&&ci.cre<0){
+      diag.push('linha '+(r+1)+': tem coluna de data mas NENHUMA coluna de valor -> ['+cols.filter(Boolean).join(' | ')+']');
+      continue;
+    }
+    if(ci.desc<0)ci.desc=ci.data+1;
+    var out=extrairLinhasExt(mat,r,ci,IGN);
+    if(out.length) return out;
+    diag.push('linha '+(r+1)+': cabecalho valido, 0 transacoes extraidas');
+  }
+  if(diag.length) console.warn('[extrato] aba "'+shn+'" - nenhum cabecalho utilizavel:\n  '+diag.join('\n  '));
+  return [];
+}
+
+function extrairLinhasExt(mat,hdr,ci,IGN){
+  var out=[]; var lastYear=new Date().getFullYear();
+  for(var r=hdr+1;r<mat.length;r++){
+    var row=mat[r]||[];
+    var d=isD(row[ci.data]);
+    if(!d){
+      var s=String(row[ci.data]==null?'':row[ci.data]).replace(/\u00A0/g,' ').trim();
+      var m=s.match(/^(\d{1,2})\/(\d{1,2})$/);
+      if(m){d=lastYear+'-'+(m[2].length<2?'0'+m[2]:m[2])+'-'+(m[1].length<2?'0'+m[1]:m[1]);}
+      else continue;
+    } else { lastYear=parseInt(d.substring(0,4))||lastYear; }
+    var desc=String(row[ci.desc]==null?'':row[ci.desc]).replace(/\u00A0/g,' ').trim();
+    if(!desc||IGN.test(desc))continue;
+    var v=0;
+    if(ci.deb>=0||ci.cre>=0){var vd=num(row[ci.deb]),vc=num(row[ci.cre]);v=vc-Math.abs(vd);}
+    else if(ci.val>=0){
+      v=num(row[ci.val]);
+      if(ci.tipo>=0){var t=String(row[ci.tipo]||'').toUpperCase().trim();if(t==='D')v=-Math.abs(v);else if(t==='C')v=Math.abs(v);}
+    }
+    if(!v)continue;
+    out.push({data:d,descricao:desc,valor:v,fitid:null,
+      razao_social: ci.razao>=0?(String(row[ci.razao]==null?'':row[ci.razao]).trim()||null):null,
+      cpf_cnpj_origem: ci.cpf>=0?(String(row[ci.cpf]==null?'':row[ci.cpf]).trim()||null):null});
+  }
+  return out;
+}
+
+// FITID sintetico DETERMINISTICO.
+// Antes usava o indice da linha no arquivo, entao reimportar o mesmo extrato com
+// uma linha a mais no topo gerava fitids todos novos e o UNIQUE (conta_id, fitid)
+// nao deduplicava nada. Agora a chave e (data|valor|hash(descricao)|ocorrencia),
+// estavel entre reimportacoes; lancamentos genuinamente identicos no mesmo dia
+// continuam distintos via contador de ocorrencia.
+function bE(txs,emp,contaNum){
+  var contaId=null;
+  if(contaNum&&CONTAS_POR_NUM[contaNum])contaId=CONTAS_POR_NUM[contaNum];
+  else contaId=CONTAS[emp];
+  if(!contaId)throw new Error('conta bancaria nao mapeada (conteudo="'+contaNum+'", nome="'+emp+'")');
+  var out=[]; var occ={};
+  for(var i=0;i<txs.length;i++){
+    var t=txs[i];
+    var fid=t.fitid;
+    if(!fid){
+      var base=t.data+'|'+t.valor.toFixed(2)+'|'+shortHash(t.descricao||'');
+      occ[base]=(occ[base]||0)+1;
+      fid=base+'|'+occ[base];
+    }
+    out.push({conta_id:contaId,data:t.data,descricao:t.descricao||null,valor:t.valor,fitid:fid,
+      razao_social:t.razao_social||null,cpf_cnpj_origem:t.cpf_cnpj_origem||null,origem_classificada:null});
+  }
+  return{rows:out,lidas:txs.length};
+}
+function detContaNum(wb){for(var si=0;si<wb.SheetNames.length;si++){var ws=wb.Sheets[wb.SheetNames[si]];var mat=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:false});for(var r=0;r<Math.min(mat.length,15);r++){var row=mat[r]||[];for(var c=0;c<row.length-1;c++){var lab=String(row[c]||'').toLowerCase().trim();if(lab==='conta:'||lab==='conta'){var v=String(row[c+1]||'').trim();if(v)return v;}}}}return null;}
+
+// ==================== ESTADO DAS 3 SEÃ‡Ã•ES ====================
+var FL={vendas:[], recebimentos:[], extratos:[]};
+var CF={
+  vendas:{table:'vendas',oc:'cnpj_id,nsu_cv,data_venda',bld:bV},
+  recebimentos:{table:'recebimentos',oc:'cnpj_id,nsu_cv,parcela,data_recebimento',bld:bR},
+  previsao:{table:'previsao',oc:'cnpj_id,nsu_cv,parcela,data_prevista',bld:bP},
+  extratos:{table:'extrato_bancario',oc:'conta_id,fitid',bld:null}
+};
+
+function labelEmpresa(emp){var map={"ATACADAO CENTRO":"AtacadÃ£o Centro","HD PRODUTOS ALIMENTICI":"HD Produtos","COM CAVALCANTE":"Cavalcante Matriz","GENILDA OLIVEIRA":"Genilda Oliveira (Filial)","CAV":"Cavalcante (split multi-EC)"};return map[emp]||emp;}
+
+function addFiles(secao, fs){
+  var accept = secao==='extratos' ? /\.(xlsx|ofx|pdf|txt)$/i : /\.xlsx$/i;
+  for(var i=0;i<fs.length;i++){
+    var f=fs[i];
+    if(!accept.test(f.name)){ log('  ! ignorado: '+f.name+' (extensÃ£o nÃ£o aceita para '+secao+')','info'); continue; }
+    var emp = detectEmpresa(f.name);
+    FL[secao].push({file:f, empresa:emp, secao:secao, contaNum:null});
+  }
+  renderSecao(secao);
+}
+
+function renderSecao(secao){
+  var lista = FL[secao];
+  var tbId = secao==='extratos' ? 'tblE' : (secao==='vendas'?'tblV':'tblR');
+  var wrapId = secao==='extratos' ? 'filesE' : (secao==='vendas'?'filesV':'filesR');
+  var btnId = secao==='extratos' ? 'btnE' : (secao==='vendas'?'btnV':'btnR');
+  var cntId = secao==='extratos' ? 'cntE' : (secao==='vendas'?'cntV':'cntR');
+  var noteId= secao==='extratos' ? 'noteE': (secao==='vendas'?'noteV':'noteR');
+  var tb = $(tbId); tb.innerHTML='';
+  lista.forEach(function(f, idx){
+    var tr = document.createElement('tr');
+    var empLbl = f.empresa ? labelEmpresa(f.empresa) : '<span style="color:var(--er)">NÃ£o detectado</span>';
+    var tam = (f.file.size/1024).toFixed(0)+' KB';
+    var rmBtn = '<button style="background:transparent;color:var(--er);padding:4px 10px;font-size:12px;border:1px solid var(--er);border-radius:6px" onclick="removerArquivo(\''+secao+'\','+idx+')">Remover</button>';
+    if(secao==='extratos'){
+      var ext = f.file.name.split('.').pop().toUpperCase();
+      var conta = f.contaNum ? f.contaNum : '<span style="color:var(--txm);font-size:11px">(serÃ¡ lido do arquivo)</span>';
+      tr.innerHTML = '<td>'+f.file.name+'</td><td>'+ext+'</td><td>'+conta+'</td><td class="r">'+tam+'</td><td class="r">'+rmBtn+'</td>';
+    } else {
+      tr.innerHTML = '<td>'+f.file.name+'</td><td>'+empLbl+'</td><td class="r">'+tam+'</td><td class="r">'+rmBtn+'</td>';
+    }
+    tb.appendChild(tr);
+  });
+  $(wrapId).classList.toggle('hidden', lista.length===0);
+  var ok = lista.filter(function(f){return f.empresa!=null || secao==='extratos';});
+  $(btnId).disabled = ok.length===0;
+  $(btnId).textContent = 'â–¶ Enviar '+(secao==='extratos'?'EXTRATOS':secao==='vendas'?'VENDAS':'RECEBIMENTOS')+' ('+ok.length+')';
+  $(cntId).textContent = lista.length+' arquivo'+(lista.length===1?'':'s');
+  $(noteId).textContent = lista.length===0?'Nenhum arquivo carregado ainda.':(ok.length+' pronto'+(ok.length===1?'':'s')+' para enviar. Duplicatas via SHA-256.');
+}
+window.removerArquivo = function(secao, idx){ FL[secao].splice(idx,1); renderSecao(secao); }
+
+function detectarTipoRecebimento(nome){
+  // Distingue RECEBIMENTO (agenda de pagamentos) vs PREVISÃƒO (agenda futura)
+  var n = nome.toUpperCase();
+  if(n.indexOf('PREVIS')>=0) return 'previsao';
+  return 'recebimentos';
+}
+
+async function proc(f, sr, tipoDefault){
+  var tipo = tipoDefault || (f.secao==='extratos' ? 'extratos' : (f.secao==='recebimentos' ? detectarTipoRecebimento(f.file.name) : 'vendas'));
+  var cf = CF[tipo];
+  if(!cf) throw new Error('tipo desc: '+tipo);
+  sr.st.innerHTML='<span class="tag tag-p">lendo...</span>';
+  var buf = await f.file.arrayBuffer();
+  var hash = await sha(buf);
+  var b;
+  if(tipo==='extratos'){
+    var ext = f.file.name.toLowerCase().split('.').pop();
+    var txs=[]; var contaNum=null;
+    if(ext==='ofx'||ext==='txt'){ var txt=new TextDecoder('latin1').decode(buf); txs=parseOFX(txt); }
+    else if(ext==='pdf'){ txs=await parsePDF(buf); }
+    else{ var wbe=XLSX.read(buf,{type:'array',cellDates:true}); txs=parseXLSXExt(wbe); contaNum=detContaNum(wbe); }
+    b = bE(txs, f.empresa, contaNum);
+  } else {
+    var wb = XLSX.read(buf,{type:'array',cellDates:true});
+    b = cf.bld(wb, f.empresa);
+  }
+  var rows = b.rows; sr.ld.textContent = fmt(b.lidas);
+  if(!rows.length){ sr.st.innerHTML='<span class="tag tag-e">0 rows</span>'; return {n:0,d:0}; }
+  var dk = rows[0].data_venda?'data_venda':(rows[0].data_recebimento?'data_recebimento':(rows[0].data_prevista?'data_prevista':'data'));
+  var ds = rows.map(function(r){return r[dk]}).sort();
+
+  // PROBE de duplicidade: hash + tipo, SEM 'arquivo'.
+  // bulk_upsert so grava em imports quando recebe 'arquivo', entao isto apenas
+  // consulta o hash sem registrar nada.
+  var pr = await fetch(B,{method:'POST',headers:H,body:JSON.stringify({table:cf.table,rows:[],on_conflict:cf.oc,tipo_import:tipo,hash:hash})});
+  var pj = await pr.json();
+  if(pr.status>=300 || pj.error) throw new Error('HTTP '+pr.status+': '+(pj.error||pr.statusText));
+  if(pj.status==='duplicated'){ sr.st.innerHTML='<span class="tag tag-d">ja imp</span>'; log('  ! '+f.file.name+': hash ja existe','info'); return {n:0,d:0,sk:1}; }
+
+  var CK=3000; var no=0, du=0;
+  var ultimo = Math.floor((rows.length-1)/CK)*CK;
+  for(var i=0;i<rows.length;i+=CK){
+    var ch = rows.slice(i,i+CK);
+    sr.st.innerHTML='<span class="tag tag-p">env '+(i+ch.length)+'/'+rows.length+'</span>';
+    var bo={table:cf.table,rows:ch,on_conflict:cf.oc};
+    // Metadados so no ULTIMO chunk: o registro em imports (que bloqueia
+    // reenvios) passa a existir apenas se TODOS os lotes subiram. Antes ia no
+    // primeiro chunk, e uma falha no meio deixava o arquivo marcado como
+    // importado com os lotes restantes faltando - sem forma de reenviar.
+    if(i===ultimo){ bo.tipo_import=tipo; bo.arquivo=f.file.name; bo.hash=hash; bo.periodo_ini=ds[0]; bo.periodo_fim=ds[ds.length-1]; bo.cnpj_id=(tipo==='extratos')?null:(f.empresa!=='CAV'?C[f.empresa]:null); }
+    var r = await fetch(B,{method:'POST',headers:H,body:JSON.stringify(bo)});
+    var j = await r.json();
+    if(r.status>=300 || j.error) throw new Error('HTTP '+r.status+': '+(j.error||r.statusText));
+    no += j.linhas_novas||0;
+    du += j.linhas_dup||0;
+    sr.no.textContent=fmt(no); sr.du.textContent=fmt(du);
+  }
+  sr.st.innerHTML='<span class="tag tag-o">ok</span>';
+  return {n:no,d:du};
+}
+
+async function enviarSecao(secao){
+  var arquivos = FL[secao].filter(function(f){return f.empresa!=null || secao==='extratos';});
+  if(!arquivos.length) return;
+  $('envio').classList.remove('hidden');
+  $('envio').scrollIntoView({behavior:'smooth'});
+  $('envioTbl').innerHTML = '<h4 style="margin:16px 0 6px;color:var(--n)">Envio de '+secao.toUpperCase()+'</h4><table><thead><tr><th>Arquivo</th><th>Tipo</th><th class="r">Lidas</th><th class="r">Novas</th><th class="r">Dup</th><th>Status</th></tr></thead><tbody id="statusBody"></tbody></table>';
+  var srs = arquivos.map(function(f){
+    var tr=document.createElement('tr');
+    var tipoLbl = f.secao==='recebimentos' ? detectarTipoRecebimento(f.file.name) : f.secao;
+    tr.innerHTML='<td>'+f.file.name+'</td><td>'+tipoLbl+'</td><td class="r">-</td><td class="r">-</td><td class="r">-</td><td>-</td>';
+    $('statusBody').appendChild(tr);
+    var c=tr.querySelectorAll('td');
+    return {ld:c[2],no:c[3],du:c[4],st:c[5]};
+  });
+  var tn=0, td=0, te=0, dn=0;
+  var btn = $(secao==='extratos'?'btnE':(secao==='vendas'?'btnV':'btnR'));
+  btn.disabled = true;
+  for(var i=0;i<arquivos.length;i++){
+    var f = arquivos[i];
+    log('> '+secao+'/'+(f.empresa||'?')+': '+f.file.name, 'info');
+    // res SEMPRE definido: no catch antigo ele ficava undefined e a leitura de
+    // res.n logo abaixo lancava TypeError fora do try, abortando os arquivos
+    // seguintes da fila.
+    var res = {n:0, d:0};
+    try{
+      res = await proc(f, srs[i]);
+      tn += res.n; td += res.d;
+      log('  ok '+f.file.name+': '+res.n+' novas / '+res.d+' dup'+(res.sk?' (pulado)':''), 'ok');
+    } catch(e){
+      te++;
+      srs[i].st.innerHTML='<span class="tag tag-e">erro</span>';
+      log('  x '+f.file.name+': '+e.message, 'err');
+    }
+    dn++;
+    $('kFile').textContent = fmt(parseInt($('kFile').textContent.replace(/\./g,''))+1);
+    $('kNew').textContent = fmt(parseInt($('kNew').textContent.replace(/\./g,''))+(res.n||0));
+    $('kDup').textContent = fmt(parseInt($('kDup').textContent.replace(/\./g,''))+(res.d||0));
+    $('kErr').textContent = fmt(parseInt($('kErr').textContent.replace(/\./g,''))+te);
+    $('progress').style.width = (dn*100/arquivos.length)+'%';
+  }
+  log('FIM '+secao.toUpperCase()+': '+tn+' novas / '+td+' dup / '+te+' erros', te?'err':'ok');
+  btn.disabled = false;
+}
+window.enviarSecao = enviarSecao;
+
+// Bind file inputs + drag-drop de cada seÃ§Ã£o
+['V','R','E'].forEach(function(id){
+  var secao = id==='V'?'vendas':(id==='R'?'recebimentos':'extratos');
+  $('fi'+id).addEventListener('change', function(e){ addFiles(secao, e.target.files); });
+  var dp = $('drop'+id);
+  dp.addEventListener('dragover', function(e){ e.preventDefault(); dp.classList.add('hv'); });
+  dp.addEventListener('dragleave', function(){ dp.classList.remove('hv'); });
+  dp.addEventListener('drop', function(e){ e.preventDefault(); dp.classList.remove('hv'); addFiles(secao, e.dataTransfer.files); });
+});
+</script>
+</body>
+</html>
+
