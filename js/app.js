@@ -1,26 +1,26 @@
-﻿// ==== UPCARD: DATA carregado via fetch em fn_dashboard_data ====
-const SUPA_URL="https://YOUR_PROJECT.supabase.co";
-const SUPA_KEY="YOUR_SUPABASE_ANON_KEY";
+﻿// ==== AuditSystem: DATA carregado via fetch em fn_dashboard_data ====
+const SUPA_URL="";
+const SUPA_KEY="";
 // Sanitiza CNPJ_ID: aceita "ALL" ou UUID; qualquer outra coisa cai no default
 (function(){
-  var raw = localStorage.getItem("cav_cnpj_id");
-  var UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var raw = localStorage.getItem("audit_cnpj_id");
+  var UUID_RE = /^demo-emp-[1-3]$/i;
   if (raw !== "ALL" && !UUID_RE.test(raw||'')) {
-    console.warn("[boot] cav_cnpj_id invalido:", raw, "resetando p/ Atacadao");
-    localStorage.setItem("cav_cnpj_id","aab4bcc3-9fae-4100-952b-cc10589e5941");
+    console.warn("[boot] cav_cnpj_id invalido:", raw, "resetando p/ ALL");
+    localStorage.setItem("audit_cnpj_id","ALL");
   }
 })();
-const CNPJ_ID = (localStorage.getItem("cav_cnpj_id") || "aab4bcc3-9fae-4100-952b-cc10589e5941");
+const CNPJ_ID = (localStorage.getItem("audit_cnpj_id") || "demo-emp-1");
 // Ano do periodo carregado. Definido por seletor.js; fallback = ano corrente.
 // Nunca literal: com ano fixo o dashboard zera na virada do ano.
 const ANO_ATIVO = (typeof window.CAV_ANO === "number" && window.CAV_ANO > 2000) ? window.CAV_ANO : new Date().getFullYear();
 const ANO_AB = String(ANO_ATIVO).slice(2);
-const CAV_ALL_IDS_CSV = "aab4bcc3-9fae-4100-952b-cc10589e5941,5bf2f77d-40c7-4515-b0a1-307759fc0729,c890e331-9dc4-415d-94a0-0a1692e706e8,c7f0ff5b-65d1-4abc-8229-3e9f2fad307d";
+const CAV_ALL_IDS_CSV = "demo-emp-1,demo-emp-2,demo-emp-3,demo-emp-3";
 const CNPJ_FILTER = (CNPJ_ID === "ALL") ? ("cnpj_id=in.("+CAV_ALL_IDS_CSV+")") : ("cnpj_id=eq."+CNPJ_ID);
 let DATA = (window.__DATA_DEFAULT__ || {});
-;const COLORS = {Rede:"#E8922A",PIX:"#32B68D",Voucher:"#9333EA"};
+;const COLORS = {Rede:"#111111",PIX:"#525252",Voucher:"#A3A3A3"};
 const BAND_COLORS = {Mastercard:"#EB001B",Visa:"#1A1F71",Elo:"#FFCB05",Amex:"#006FCF",Hipercard:"#B22222",PIX:"#32B68D",Pluxee:"#2563EB",Ticket:"#9333EA",VR:"#0E7A6E",Alelo:"#16A34A",Diners:"#005C9D",Cabal:"#FF6B35",Outros:"#94A3B8"};
-const MOD_COLORS = ["#E8922A","#1B3A5C","#32B68D","#9333EA","#16A34A","#DC2626","#F59E0B","#2563EB"];
+const MOD_COLORS = ["#111111","#404040","#737373","#A3A3A3","#D4D4D4","#262626","#525252","#8A8A8A"];
 const MES_LBL = {1:"Janeiro",2:"Fevereiro",3:"MarÃ§o",4:"Abril",5:"Maio",6:"Junho",7:"Julho",8:"Agosto",9:"Setembro",10:"Outubro",11:"Novembro",12:"Dezembro"};
 const MES_ABR = {1:"Jan",2:"Fev",3:"Mar",4:"Abr",5:"Mai",6:"Jun",7:"Jul",8:"Ago",9:"Set",10:"Out",11:"Nov",12:"Dez"};
 const DOW_LBL = ["Domingo","Segunda","TerÃ§a","Quarta","Quinta","Sexta","SÃ¡bado"];
@@ -455,10 +455,10 @@ function rDashboard(){
   document.getElementById("dC").innerHTML = kpis.map(mkCard).join("");
   
   // GrÃ¡ficos
-  makeChart("ch1","line",{labels:a.serieFilt.map(s=>s.data),datasets:[{label:"Bruto",data:a.serieFilt.map(s=>s.bruto),borderColor:"#E8922A",backgroundColor:"rgba(232,146,42,0.15)",fill:true,tension:0.3,pointRadius:1},{label:"LÃ­quido",data:a.serieFilt.map(s=>s.liquido),borderColor:"#1B3A5C",borderDash:[4,4],fill:false,tension:0.3,pointRadius:1}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("ch1","line",{labels:a.serieFilt.map(s=>s.data),datasets:[{label:"Bruto",data:a.serieFilt.map(s=>s.bruto),borderColor:"#111111",backgroundColor:"rgba(232,146,42,0.15)",fill:true,tension:0.3,pointRadius:1},{label:"LÃ­quido",data:a.serieFilt.map(s=>s.liquido),borderColor:"#1B3A5C",borderDash:[4,4],fill:false,tension:0.3,pointRadius:1}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   makeChart("ch2","doughnut",{labels:a.modalidades.map(m=>m.nome),datasets:[{data:a.modalidades.map(m=>m.bruto),backgroundColor:MOD_COLORS.slice(0,a.modalidades.length)}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"},tooltip:{callbacks:{label:c=>c.label+": "+brl(c.parsed)}}}});
   makeChart("ch3","bar",{labels:a.bandeiras.map(b=>b.nome),datasets:[{label:"Bruto",data:a.bandeiras.map(b=>b.bruto),backgroundColor:a.bandeiras.map(b=>BAND_COLORS[b.nome]||"#94A3B8")}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
-  makeChart("ch4","bar",{labels:a.mensalArr.map(m=>m.mes),datasets:[{label:"Bruto",data:a.mensalArr.map(m=>m.bruto),backgroundColor:"#E8922A"},{label:"LÃ­quido",data:a.mensalArr.map(m=>m.liquido),backgroundColor:"#1B3A5C"},{label:"Taxas",data:a.mensalArr.map(m=>m.taxa),backgroundColor:"#DC2626"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("ch4","bar",{labels:a.mensalArr.map(m=>m.mes),datasets:[{label:"Bruto",data:a.mensalArr.map(m=>m.bruto),backgroundColor:"#111111"},{label:"LÃ­quido",data:a.mensalArr.map(m=>m.liquido),backgroundColor:"#1B3A5C"},{label:"Taxas",data:a.mensalArr.map(m=>m.taxa),backgroundColor:"#DC2626"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   
   const ins = [
     {t:"info",icon:"i",text:`VisÃ£o por <strong>${tipoLbl}</strong>. PerÃ­odo: ${tabRange()}.`},
@@ -532,7 +532,7 @@ function renderCalendar(){
   
   const v = activeView();
   const top10 = v.serie.filter(s=>s.mes===m).slice().sort((a,b)=>b.bruto-a.bruto).slice(0,10).sort((a,b)=>a.data.localeCompare(b.data));
-  makeChart("painelCh1","bar",{labels:top10.map(s=>fdate(s.data).slice(0,5)),datasets:[{data:top10.map(s=>s.bruto),backgroundColor:"#E8922A"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)+" â€” "+num(top10[c.dataIndex].qtd)+" trans"}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("painelCh1","bar",{labels:top10.map(s=>fdate(s.data).slice(0,5)),datasets:[{data:top10.map(s=>s.bruto),backgroundColor:"#111111"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)+" â€” "+num(top10[c.dataIndex].qtd)+" trans"}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   const bandMes = {};
   Object.values(diasMes).forEach(rows=>rows.forEach(r=>{bandMes[r.bandeira]=(bandMes[r.bandeira]||0)+r.bruto;}));
   const bandEnt = Object.entries(bandMes).sort((a,b)=>b[1]-a[1]);
@@ -563,7 +563,7 @@ function rDre(){
     <div class="dre-row deduction"><div class="dre-label">(âˆ’) Taxas</div><div class="dre-val">${brl(a.taxa)}</div><div class="dre-pct">${pct(mdrPct)}</div></div>
     <div class="dre-row total"><div class="dre-label">(=) LÃ­quido Final</div><div class="dre-val">${brl(liqFinal)}</div><div class="dre-pct">${pct(margem)}</div></div>
   `;
-  makeChart("ch11","bar",{labels:a.mensalArr.map(m=>m.mes),datasets:[{label:"Bruto",data:a.mensalArr.map(m=>m.bruto),backgroundColor:"#E8922A"},{label:"LÃ­quido",data:a.mensalArr.map(m=>m.liquido),backgroundColor:"#16A34A"},{label:"Taxas",data:a.mensalArr.map(m=>m.taxa),backgroundColor:"#DC2626"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("ch11","bar",{labels:a.mensalArr.map(m=>m.mes),datasets:[{label:"Bruto",data:a.mensalArr.map(m=>m.bruto),backgroundColor:"#111111"},{label:"LÃ­quido",data:a.mensalArr.map(m=>m.liquido),backgroundColor:"#16A34A"},{label:"Taxas",data:a.mensalArr.map(m=>m.taxa),backgroundColor:"#DC2626"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   makeChart("ch12","pie",{labels:["Taxas","Receita LÃ­quida"],datasets:[{data:[a.taxa, liqFinal],backgroundColor:["#DC2626","#16A34A"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"},tooltip:{callbacks:{label:c=>c.label+": "+brl(c.parsed)}}}});
   document.getElementById("dreI").innerHTML = [
     {t:"success",icon:"âœ“",text:`PIX = <strong>${pct(a.bruto?a.status.recebido_pix.bruto/a.bruto*100:0)}</strong> da receita sem Taxa â€” economia ~${brl(a.status.recebido_pix.bruto*0.015)} vs crÃ©dito.`},
@@ -631,7 +631,7 @@ function rPrevisao(){
   document.getElementById("pvFlow").innerHTML = `<div class="cp-flow-line"></div><div class="cp-flow-items">${flowHtml}</div>`;
 
   // Chart
-  makeChart("pvCh1","bar",{labels:dados.map(f=>fdate(f.data).slice(0,5)),datasets:[{label:label,data:dados.map(f=>f.liquido),backgroundColor:modo==='previsao'?"#E8922A":"#16A34A"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("pvCh1","bar",{labels:dados.map(f=>fdate(f.data).slice(0,5)),datasets:[{label:label,data:dados.map(f=>f.liquido),backgroundColor:modo==='previsao'?"#111111":"#16A34A"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
 
   // Tabela + acumulado
   let acc = 0;
@@ -772,7 +772,7 @@ async function exportKpiExcel(tipo, mes){
   try {
     const wb = XLSX.utils.book_new();
     const REST = SUPA_URL + '/rest/v1';
-    const HDR = { apikey: SUPA_KEY, Authorization: 'Bearer '+SUPA_KEY, 'Accept-Profile':'upcard' };
+    const HDR = { apikey: SUPA_KEY, Authorization: 'Bearer '+SUPA_KEY, 'Accept-Profile':'AuditSystem' };
     let sheetName = 'Vendas', arquivo = '', linhas = [], resumo = [];
     
     if (tipo === 'pdv') {
@@ -832,7 +832,7 @@ async function exportPainelDiaDetalhado(dStr){
   const btn = event?.target; if(btn){ btn.disabled=true; btn.textContent='Buscando vendas...'; }
   try {
     const REST = SUPA_URL + '/rest/v1';
-    const HDR = { apikey: SUPA_KEY, Authorization: 'Bearer '+SUPA_KEY, 'Accept-Profile':'upcard' };
+    const HDR = { apikey: SUPA_KEY, Authorization: 'Bearer '+SUPA_KEY, 'Accept-Profile':'AuditSystem' };
     // Se filtro Ã© caixa, usa data_caixa; se venda, usa data_venda
     const col = getTipoP(currentPage) === 'caixa' ? 'data_caixa' : 'data_venda';
     const r = await fetch(`${REST}/vendas?${CNPJ_FILTER}&${col}=eq.${dStr}&select=data_venda,data_caixa,hora_venda,nsu_cv,status,valor_bruto,valor_mdr,valor_liquido,num_parcelas,codigo_terminal,tipo_operacao,bandeira:bandeiras(nome),modalidade:modalidades(nome)&order=hora_venda&limit=5000`, {headers:HDR});
@@ -899,7 +899,7 @@ async function exportPrevisaoDia(dStr){
   const btn = event?.target; if(btn){btn.disabled=true; btn.textContent='Buscando parcelas...';}
   try {
     const url = `${SUPA_URL}/rest/v1/previsao?${CNPJ_FILTER}&data_prevista=eq.${dStr}&select=nsu_cv,parcela,num_parcelas,data_venda_original,valor_bruto,valor_liquido,confirmado,bandeira:bandeiras(nome),modalidade:modalidades(nome)&order=valor_liquido.desc&limit=10000`;
-    const r = await fetch(url, {headers:{apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY, 'Accept-Profile':'upcard'}});
+    const r = await fetch(url, {headers:{apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY, 'Accept-Profile':'AuditSystem'}});
     const dados = await r.json();
     if(!dados.length){ alert('Sem parcelas nesse dia'); return; }
     const linhas = dados.map(x=>({
@@ -929,7 +929,7 @@ async function exportPrevisaoMesExcel(){
     const [y,mm] = mes.split('-');
     const ini = mes+'-01'; const fim = new Date(+y,+mm,0).toISOString().slice(0,10);
     const url = `${SUPA_URL}/rest/v1/${tabela}?${CNPJ_FILTER}&${col}=gte.${ini}&${col}=lte.${fim}&select=*,bandeira:bandeiras(nome),modalidade:modalidades(nome)&order=${col}&limit=20000`;
-    const r = await fetch(url, {headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY,'Accept-Profile':'upcard'}});
+    const r = await fetch(url, {headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY,'Accept-Profile':'AuditSystem'}});
     const dados = await r.json();
     if(!dados.length) return alert('Sem dados');
     const linhas = dados.map(x=>({
@@ -962,39 +962,19 @@ window.bcFiltroModo = window.bcFiltroModo || 'todos'; // 'todos' | 'conta' | 'gr
 // sempre fecha a menor. A identidade e:
 //     depositado = previsto - ajustes   ->   depositado - previsto + ajustes = 0
 //
-// Compara duas fontes da PROPRIA Rede, nao o extrato do Itau - que entra so como
+// Compara duas fontes da PROPRIA Rede, nao o extrato do Banco Demo - que entra so como
 // referencia de quanto ja passou pela conta. Tolerancia de R$ 5 no dia.
 let _cbCache = null;
 
 async function carregarConcilBancaria(){
   if(_cbCache && _cbCache.ano===ANO_ATIVO && _cbCache.cnpj===CNPJ_ID) return _cbCache.dados;
-  const ids = (CNPJ_ID === "ALL") ? window.CAV_ALL_IDS : [CNPJ_ID];
-  const HDR = {apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY,
-               'Content-Type':'application/json', 'Content-Profile':'upcard'};
-  const partes = await Promise.all(ids.map(async id=>{
-    const r = await fetch(SUPA_URL+'/rest/v1/rpc/fn_concil_rede_dia', {
-      method:'POST', headers:HDR, cache:'no-store',
-      body: JSON.stringify({p_cnpj_id:id, p_ano:ANO_ATIVO})
-    });
-    if(!r.ok) throw new Error('HTTP '+r.status+' ao consultar conciliacao');
-    return r.json();
-  }));
-  // consolida por dia somando as empresas
-  const map = {};
-  partes.flat().forEach(r=>{
-    const m = map[r.data] || (map[r.data] = {data:r.data, previsto:0, depositado:0, ajustes:0, qtd_prev:0});
-    m.previsto   += +r.previsto   || 0;
-    m.depositado += +r.depositado || 0;
-    m.ajustes    += +r.ajustes    || 0;
-    m.qtd_prev   += +r.qtd_prev   || 0;
-  });
-  const dados = Object.values(map).map(d=>{
-    d.diferenca = d.depositado - d.previsto + d.ajustes;
-    d.status = Math.abs(d.diferenca) < 5 ? 'ok'
-             : d.ajustes > 0            ? 'ajuste'
-             : (d.depositado === 0 && d.previsto > 0) ? 'sem_deposito'
-             : 'divergente';
-    return d;
+  const rc = (DATA.conciliacao_bancaria && DATA.conciliacao_bancaria.rede_conciliacao) || [];
+  const dados = rc.map(r=>{
+    const prev = +r.esperado_valor || 0;
+    const dep  = +r.recebido_valor || 0;
+    const dif  = dep - prev;
+    const st   = Math.abs(dif) < 5 ? 'ok' : (dep === 0 && prev > 0 ? 'sem_deposito' : 'divergente');
+    return {data:r.data, previsto:prev, depositado:dep, ajustes:0, qtd_prev:r.esperado_qtd||0, diferenca:dif, status:st};
   }).sort((a,b)=>a.data.localeCompare(b.data));
   _cbCache = {ano:ANO_ATIVO, cnpj:CNPJ_ID, dados};
   return dados;
@@ -1095,7 +1075,7 @@ function rBancario(){
     // graficos
     const lbls = rcTab.map(d=>fdate(d.data).slice(0,5));
     makeChart("bcCh1","bar",{labels:lbls,datasets:[
-      {label:"Previsto",   data:rcTab.map(d=>d.previsto),   backgroundColor:"#E8922A"},
+      {label:"Previsto",   data:rcTab.map(d=>d.previsto),   backgroundColor:"#111111"},
       {label:"Depositado", data:rcTab.map(d=>d.depositado), backgroundColor:"#16A34A"}
     ]},{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
 
@@ -1251,7 +1231,7 @@ function rTaxas(){
   aud_html += '</tbody></table>';
   document.getElementById("taxAuditTbl").innerHTML = aud_html;
   makeChart("taxCh1","bar",{labels:aud.map(a=>a.bandeira+" Â· "+a.categoria),datasets:[{label:"DiferenÃ§a (R$)",data:aud.map(a=>a.diff_mdr),backgroundColor:aud.map(a=>a.diff_mdr>0?"#DC2626":"#16A34A")}]},{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.x)}}},scales:{x:{ticks:{callback:v=>brl(v)}}}});
-  makeChart("taxCh2","bar",{labels:aud.map(a=>a.bandeira+" Â· "+a.categoria),datasets:[{label:"Contratada",data:aud.map(a=>a.contratada),backgroundColor:"#16A34A"},{label:"Aplicada",data:aud.map(a=>a.aplicada_media),backgroundColor:"#E8922A"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+pct(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>v.toFixed(2)+"%"}}}});
+  makeChart("taxCh2","bar",{labels:aud.map(a=>a.bandeira+" Â· "+a.categoria),datasets:[{label:"Contratada",data:aud.map(a=>a.contratada),backgroundColor:"#16A34A"},{label:"Aplicada",data:aud.map(a=>a.aplicada_media),backgroundColor:"#111111"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+pct(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>v.toFixed(2)+"%"}}}});
   const ins = [];
   if(Math.abs(diffTotal) > 100){
     ins.push({t: diffTotal>0?"danger":"success", icon: diffTotal>0?"!":"âœ“", text: `No perÃ­odo ${tabRangeP("taxas")}: diferenÃ§a total de <strong>${brl(Math.abs(diffTotal))}</strong> ${diffSinal}.`});
@@ -1278,7 +1258,7 @@ function rMaquininhas(){
       + '<h3 style="border:none;padding:0;justify-content:center;margin:0 0 8px">Nenhuma maquininha cadastrada para esta empresa</h3>'
       + '<p style="font-size:13px;color:var(--g500);max-width:600px;margin:0 auto;line-height:1.6">'
       + 'A frota vem do <strong>Portal Rede &rarr; planos e taxas &rarr; meu aluguel</strong>. '
-      + 'Cadastre os equipamentos em <code>upcard.maquininhas</code> para acompanhar mensalidade contratada, '
+      + 'Cadastre os equipamentos em <code>AuditSystem.maquininhas</code> para acompanhar mensalidade contratada, '
       + 'isen&ccedil;&atilde;o por Adapt e valor efetivamente cobrado.</p></div>';
     ["maqCh1","maqCh2"].forEach(destroyChart);
     const tbv = document.querySelector("#maqT tbody"); if(tbv) tbv.innerHTML = "";
@@ -1308,9 +1288,9 @@ function rMaquininhas(){
     porModelo[k].mensal += m.mensalidade;
   });
   const modelosArr = Object.entries(porModelo);
-  makeChart("maqCh1","doughnut",{labels:modelosArr.map(m=>m[0]+" ("+m[1].qtd+")"),datasets:[{data:modelosArr.map(m=>m[1].qtd),backgroundColor:["#E8922A","#1B3A5C","#32B68D","#9333EA"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"},tooltip:{callbacks:{label:c=>c.label}}}});
+  makeChart("maqCh1","doughnut",{labels:modelosArr.map(m=>m[0]+" ("+m[1].qtd+")"),datasets:[{data:modelosArr.map(m=>m[1].qtd),backgroundColor:["#111111","#1B3A5C","#32B68D","#9333EA"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"right"},tooltip:{callbacks:{label:c=>c.label}}}});
   
-  makeChart("maqCh2","bar",{labels:["Mensalidade Integral","Desconto Aplicado","Cobrado Real"],datasets:[{data:[R.mensalidade_integral, -R.desconto_total, R.cobrado],backgroundColor:["#1B3A5C","#16A34A","#E8922A"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(Math.abs(c.parsed.y))}}},scales:{y:{ticks:{callback:v=>brl(v)}}}});
+  makeChart("maqCh2","bar",{labels:["Mensalidade Integral","Desconto Aplicado","Cobrado Real"],datasets:[{data:[R.mensalidade_integral, -R.desconto_total, R.cobrado],backgroundColor:["#1B3A5C","#16A34A","#111111"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(Math.abs(c.parsed.y))}}},scales:{y:{ticks:{callback:v=>brl(v)}}}});
   
   document.querySelector("#maqT tbody").innerHTML = M.map(m=>{
     const sCls = m.situacao==="ativa" ? "maq-ativa" : "maq-troca";
@@ -1464,7 +1444,7 @@ function rBook(){
   if(cancVal > 0) riscos.push(`${cancQtd} cancelamentos no valor de ${brl(cancVal)}`);
   if(positivos.length === 0) positivos.push("OperaÃ§Ã£o dentro dos padrÃµes esperados");
   if(riscos.length === 0) riscos.push("Nenhum risco relevante identificado");
-  recom.push("Continuar monitoramento mensal pela equipe BPO Financeira UP380");
+  recom.push("Continuar monitoramento mensal pela equipe BPO Financeira AuditSystem");
   if((tx_mensal.diff_total||0) > 100) recom.push("Avaliar renegociaÃ§Ã£o de taxas com a Rede");
   if(fat.pct_vencido > 5) recom.push("Verificar parcelas vencidas com a adquirente");
   
@@ -1482,7 +1462,7 @@ function rBook(){
   // GrÃ¡fico de evoluÃ§Ã£o
   const meses_chart = (DATA.faturamento_v2||[]).slice().map(f=>f.mes);
   const valores_chart = (DATA.faturamento_v2||[]).slice().map(f=>f.faturamento_bruto);
-  makeChart("bookCh1","bar",{labels:meses_chart,datasets:[{label:"Faturamento Bruto",data:valores_chart,backgroundColor:meses_chart.map(m=>m===mesStr?"#E8922A":"#1B3A5C")}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("bookCh1","bar",{labels:meses_chart,datasets:[{label:"Faturamento Bruto",data:valores_chart,backgroundColor:meses_chart.map(m=>m===mesStr?"#111111":"#1B3A5C")}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
 }
 
 // === DIVERGÃŠNCIA E CONCILIAÃ‡ÃƒO BANCÃRIA MODAL EVOLUÃDO ===
@@ -1536,13 +1516,13 @@ function openBancarioDia(dStr){
     body += `<div class="desc" style="background:#FFF7ED;border-left-color:#FED7AA;color:#9A3412;margin-top:10px">A agenda prevÃª <strong>${brl(d.previsto)}</strong>, mas o comprovante de depÃ³sito da Rede nÃ£o foi importado para esta data. Suba o relatÃ³rio de recebimentos do mÃªs para conciliar.</div>`;
   }
 
-  // extrato do Itau como referencia
+  // extrato do Banco Demo como referencia
   const ext = ((DATA.conciliacao_bancaria||{}).extrato_dia_detalhe||{})[dStr];
   if(ext && ext.categorias && Object.keys(ext.categorias).length){
     const cats = Object.entries(ext.categorias).sort((a,b)=>b[1].total-a[1].total);
     const tot = cats.reduce((s,[,x])=>s+x.total,0);
     body += `<h4 style="margin-top:18px">ReferÃªncia â€” o que passou pela conta do ItaÃº</h4>
-      <p class="tiny" style="color:var(--g500);margin:0 0 8px">NÃ£o entra no cÃ¡lculo acima: o extrato tem defasagem D+N e nÃ£o registra o que foi cedido ao Tribanco.</p>
+      <p class="tiny" style="color:var(--g500);margin:0 0 8px">NÃ£o entra no cÃ¡lculo acima: o extrato tem defasagem D+N e nÃ£o registra o que foi cedido ao FIDC Demo.</p>
       <table><thead><tr><th>Origem</th><th class="tr">LanÃ§.</th><th class="tr">Valor</th><th class="tr">Share</th></tr></thead><tbody>`
       + cats.map(([cat,x])=>{
           const key=(dStr+'|'+cat).replace(/[^a-zA-Z0-9-]/g,'_');
@@ -1627,7 +1607,7 @@ function renderFaturamentoEmbutido(){
   ].map(mkCard).join("");
   makeChart("dFatCh1","bar",{labels:fat.map(f=>f.mes),datasets:[
     {label:"JÃ¡ Recebido",data:fat.map(f=>f.ja_recebido),backgroundColor:"#16A34A"},
-    {label:"A Receber",data:fat.map(f=>f.a_receber),backgroundColor:"#E8922A"},
+    {label:"A Receber",data:fat.map(f=>f.a_receber),backgroundColor:"#111111"},
     {label:"Vencido",data:fat.map(f=>f.vencido),backgroundColor:"#DC2626"}
   ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{x:{stacked:true},y:{stacked:true,ticks:{callback:v=>brlK(v)}}}});
 }
@@ -1669,7 +1649,7 @@ function openDayDetail(dStr){
   // OperaÃ§Ã£o cards (sempre mostra Bar e Delivery, mesmo se R$ 0)
   const opCards = `<h4>SeparaÃ§Ã£o por OperaÃ§Ã£o</h4>
     <div class="modal-kpis">
-      <div class="mkpi" style="border-left-color:#E8922A"><div class="mkpi-lab">Delivery (POS)</div><div class="mkpi-val">${brl(opAgg.delivery.bruto)}</div><div style="font-size:11px;color:var(--g500);margin-top:4px">${num(opAgg.delivery.qtd)} transaÃ§Ãµes Â· ${tBruto?pct(opAgg.delivery.bruto/tBruto*100):"0%"}</div></div>
+      <div class="mkpi" style="border-left-color:#111111"><div class="mkpi-lab">Delivery (POS)</div><div class="mkpi-val">${brl(opAgg.delivery.bruto)}</div><div style="font-size:11px;color:var(--g500);margin-top:4px">${num(opAgg.delivery.qtd)} transaÃ§Ãµes Â· ${tBruto?pct(opAgg.delivery.bruto/tBruto*100):"0%"}</div></div>
       <div class="mkpi" style="border-left-color:#1B3A5C"><div class="mkpi-lab">Bar (SMART + TEF)</div><div class="mkpi-val">${brl(opAgg.bar.bruto)}</div><div style="font-size:11px;color:var(--g500);margin-top:4px">${num(opAgg.bar.qtd)} transaÃ§Ãµes Â· ${tBruto?pct(opAgg.bar.bruto/tBruto*100):"0%"}</div></div>
       ${opAgg.outros.bruto>0?`<div class="mkpi" style="border-left-color:#94A3B8"><div class="mkpi-lab">Outros</div><div class="mkpi-val">${brl(opAgg.outros.bruto)}</div><div style="font-size:11px;color:var(--g500);margin-top:4px">${num(opAgg.outros.qtd)} transaÃ§Ãµes Â· ${tBruto?pct(opAgg.outros.bruto/tBruto*100):"0%"}</div></div>`:''}
     </div>`;
@@ -1701,11 +1681,11 @@ function rPainelExtras(){
   const a = aggFilteredP("painel");
   if(!document.getElementById("painelCh3")) return;
   
-  makeChart("painelCh3","bar",{labels:a.serieFilt.map(s=>s.data.slice(5)),datasets:[{label:"Vendas",data:a.serieFilt.map(s=>s.bruto),backgroundColor:"#E8922A"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("painelCh3","bar",{labels:a.serieFilt.map(s=>s.data.slice(5)),datasets:[{label:"Vendas",data:a.serieFilt.map(s=>s.bruto),backgroundColor:"#111111"}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   
   const dows = ["Seg","Ter","Qua","Qui","Sex","SÃ¡b","Dom"];
   const dowAgg = dows.map(d=>a.serieFilt.filter(s=>s.dow===d).reduce((acc,s)=>{acc.bruto+=s.bruto;return acc;},{bruto:0}));
-  makeChart("painelCh4","bar",{labels:dows,datasets:[{data:dowAgg.map(d=>d.bruto),backgroundColor:["#1B3A5C","#2A5A8C","#345B8A","#1B3A5C","#E8922A","#F5A94D","#C97A1E"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("painelCh4","bar",{labels:dows,datasets:[{data:dowAgg.map(d=>d.bruto),backgroundColor:["#1B3A5C","#2A5A8C","#345B8A","#1B3A5C","#111111","#F5A94D","#C97A1E"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   
   const tbody = document.querySelector("#painelTm tbody");
   if(tbody){
@@ -1760,7 +1740,7 @@ function rIndicadores(){
   
   // GrÃ¡fico evoluÃ§Ã£o
   makeChart("indCh1","line",{labels:momFilt.map(m=>m.mes),datasets:[
-    {label:"Faturamento",data:momFilt.map(m=>m.faturamento),borderColor:"#E8922A",backgroundColor:"rgba(232,146,42,0.15)",fill:true,tension:0.3}
+    {label:"Faturamento",data:momFilt.map(m=>m.faturamento),borderColor:"#111111",backgroundColor:"rgba(232,146,42,0.15)",fill:true,tension:0.3}
   ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   
   // VariaÃ§Ã£o %
@@ -1770,7 +1750,7 @@ function rIndicadores(){
   
   // Sazonalidade
   const saz = ind.sazonalidade || [];
-  makeChart("indCh3","bar",{labels:saz.map(s=>s.dow),datasets:[{data:saz.map(s=>s.bruto_medio),backgroundColor:["#1B3A5C","#2A5A8C","#345B8A","#1B3A5C","#E8922A","#F5A94D","#C97A1E"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"MÃ©dio/dia: "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
+  makeChart("indCh3","bar",{labels:saz.map(s=>s.dow),datasets:[{data:saz.map(s=>s.bruto_medio),backgroundColor:["#1B3A5C","#2A5A8C","#345B8A","#1B3A5C","#111111","#F5A94D","#C97A1E"]}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"MÃ©dio/dia: "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
   
   // Top 5 dias
   const top = ind.top_dias || [];
@@ -1784,7 +1764,7 @@ function rIndicadores(){
   const datasets = modNomes.slice(0,5).map((mn, i)=>({
     label: mn,
     data: momFilt.map(m=>modXMes[mn]?.[m.mes] || 0),
-    borderColor: ["#E8922A","#1B3A5C","#32B68D","#9333EA","#DC2626"][i],
+    borderColor: ["#111111","#1B3A5C","#32B68D","#9333EA","#DC2626"][i],
     backgroundColor: "transparent", tension: 0.3
   }));
   makeChart("indCh4","line",{labels:momFilt.map(m=>m.mes),datasets:datasets},{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+brl(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>brlK(v)}}}});
@@ -1943,10 +1923,10 @@ if(typeof window !== "undefined"){
 }
 // ==================== DRILL-DOWN CONCILIAÃ‡ÃƒO BANCÃRIA (Origem â†’ Empresa â†’ TransaÃ§Ãµes + Gravame) ====================
 window.CAV_EMPRESAS_MAP = {
-  "aab4bcc3-9fae-4100-952b-cc10589e5941":"AtacadÃ£o Centro",
-  "5bf2f77d-40c7-4515-b0a1-307759fc0729":"HD Produtos",
-  "c890e331-9dc4-415d-94a0-0a1692e706e8":"Cavalcante (Matriz)",
-  "c7f0ff5b-65d1-4abc-8229-3e9f2fad307d":"Genilda Oliveira"
+  "demo-emp-1":"AtacadÃ£o Centro",
+  "demo-emp-2":"Filial Norte (Demo)",
+  "demo-emp-3":"Atacado Sul (Demo) (Matriz)",
+  "demo-emp-3":"Filial Demo"
 };
 window._drillCache = window._drillCache || {};
 
@@ -1961,13 +1941,13 @@ async function toggleDrillOrigem(dStr, origem, key){
     if(body.dataset.loaded==='1') return;
     body.innerHTML = '<div class="tiny" style="color:var(--g500)">Carregando breakdown por empresa...</div>';
     try{
-      var HDR={apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,'Accept-Profile':'upcard'};
+      var HDR={apikey:SUPA_KEY,Authorization:"Bearer "+SUPA_KEY,'Accept-Profile':'AuditSystem'};
       // Mapeamento fixo conta_id -> cnpj_id (evita fetch extra)
       var accMap = {
-        "29210c8b-f58b-4079-b153-68c2d34e5857":"aab4bcc3-9fae-4100-952b-cc10589e5941",
-        "be883783-85ee-49b2-b7eb-f3d6c08144f6":"5bf2f77d-40c7-4515-b0a1-307759fc0729",
-        "1fa4360f-ae66-4459-b03e-41a078228cf1":"c890e331-9dc4-415d-94a0-0a1692e706e8",
-        "0a1aa12f-06b2-418d-afb5-c86f8ecdf9b6":"c7f0ff5b-65d1-4abc-8229-3e9f2fad307d"
+        "acc-demo-1":"demo-emp-1",
+        "acc-demo-2":"demo-emp-2",
+        "acc-demo-3":"demo-emp-3",
+        "acc-demo-3":"demo-emp-3"
       };
       var accIds = Object.keys(accMap).join(',');
       // Buscar crÃ©ditos do dia+origem nas 4 contas
@@ -1985,7 +1965,7 @@ async function toggleDrillOrigem(dStr, origem, key){
       });
       var totOrig = Object.values(byCnpj).reduce(function(s,e){return s+e.total;},0);
       var html = '<table style="width:100%;margin-top:4px;background:#fff;border:1px solid var(--bd);border-radius:6px"><thead><tr style="background:var(--nv);color:#fff"><th style="padding:8px 12px;text-align:left;font-size:11px">Empresa</th><th style="padding:8px 12px;text-align:right;font-size:11px">LanÃ§amentos</th><th style="padding:8px 12px;text-align:right;font-size:11px">Valor</th><th style="padding:8px 12px;text-align:right;font-size:11px">Share</th></tr></thead><tbody>';
-      var CIDS = ["aab4bcc3-9fae-4100-952b-cc10589e5941","5bf2f77d-40c7-4515-b0a1-307759fc0729","c890e331-9dc4-415d-94a0-0a1692e706e8","c7f0ff5b-65d1-4abc-8229-3e9f2fad307d"];
+      var CIDS = ["demo-emp-1","demo-emp-2","demo-emp-3","demo-emp-3"];
       CIDS.forEach(function(cid){
         var e = byCnpj[cid];
         var ekey = key+'_'+cid.substring(0,8);
@@ -1997,7 +1977,7 @@ async function toggleDrillOrigem(dStr, origem, key){
         html += '<tr id="drEm_'+ekey+'" style="display:none"><td colspan="4" style="padding:0;background:#F1F5F9"><div style="padding:10px 16px 14px"><table style="width:100%;font-size:11.5px"><thead><tr style="border-bottom:1px solid var(--bd)"><th style="text-align:left;padding:6px 8px">#</th><th style="text-align:left;padding:6px 8px">DescriÃ§Ã£o</th><th style="text-align:left;padding:6px 8px">RazÃ£o Social</th><th style="text-align:right;padding:6px 8px">Valor</th></tr></thead><tbody>';
         e.rows.forEach(function(r,i){
           var descU=(r.descricao||"").toUpperCase();
-          var isGrav = /CREDVALE|OMEGA FOMENT|DCASH|PJBANK|SOROCRED|TRIBANCO|FIDC|ANTECIP|FOMENT/i.test(descU);
+          var isGrav = /CREDVALE|OMEGA FOMENT|DCASH|PJBANK|SOROCRED|FIDC Demo|FIDC|ANTECIP|FOMENT/i.test(descU);
           html += '<tr'+(isGrav?' style="background:#FEF3C7"':'')+'><td style="padding:6px 8px;color:var(--g500)">'+(i+1)+'</td><td style="padding:6px 8px">'+(r.descricao||"â€”").substring(0,80)+(isGrav?' <span style="background:#9333EA;color:#fff;padding:1px 6px;border-radius:8px;font-size:10px;margin-left:6px">GRAVAME</span>':'')+'</td><td style="padding:6px 8px;color:var(--txm)">'+(r.razao_social||"â€”")+'</td><td class="tr" style="padding:6px 8px;font-weight:600">'+brl(parseFloat(r.valor))+'</td></tr>';
         });
         // Se for Rede, mostrar linha com "Gravame Estimado" (esperado - conta) para essa empresa nesse dia
@@ -2030,4 +2010,6 @@ function toggleDrillEmpresa(ekey){
 
 window.toggleDrillOrigem = toggleDrillOrigem;
 window.toggleDrillEmpresa = toggleDrillEmpresa;
+
+
 
