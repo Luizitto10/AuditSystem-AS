@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UP380 — Cavalcante Supermercado</title>
+﻿<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AuditSystem — Conciliação e Auditoria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,14 +11,14 @@
 </head><body>
 <div class="sb">
   <div class="sb-logo">
-    <h1 class="brand-name"><span class="up">UP</span><span class="num">380</span></h1>
-    <button onclick="location.reload()" title="Recarregar dados" style="background:#F08020;border:none;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px;margin-right:6px;padding:0" aria-label="Recarregar">↻</button>
+    <h1 class="brand-name"><span class="up">Audit</span><span class="num" style="color:#D4D4D4">System</span></h1>
+    <button onclick="location.reload()" title="Recarregar dados" style="background:#262626;border:none;color:#fff;width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px;margin-right:6px;padding:0" aria-label="Recarregar">↻</button>
     <button class="sb-toggle" id="sbToggle" onclick="toggleSidebar()" aria-label="Alternar menu">
       <svg class="ic-open" viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h12M4 14h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <svg class="ic-close" viewBox="0 0 20 20" fill="none"><path d="M13 4L4 10l9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
     </button>
   </div>
-  <div class="sb-cl"><div class="cl2">Cliente</div><div class="cn2" id="cavClienteNome">Atacadão Centro</div></div>
+  <div class="sb-cl"><div class="cl2">Cliente</div><div class="cn2" id="cavClienteNome">Matriz Centro (Demo)</div></div>
   <nav class="sb-nav">
     <div class="ni ac" onclick="nav('dashboard',this)"><span class="ic">⏵</span><span>Dashboard</span></div>
     <div class="ni" onclick="nav('painel',this)"><span class="ic">⏵</span><span>Painel de Vendas</span></div>
@@ -33,7 +33,7 @@
     <div class="ni" onclick="nav('book',this)" style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:6px"><span class="ic">⏵</span><span>Book Executivo</span></div>
     <div class="ni" onclick="location.href='importar.html'" style="border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-top:6px"><span class="ic">⏵</span><span>Importar Dados</span></div>
   </nav>
-  <div class="sb-ft"><div class="pw">Powered by UP380</div><div class="ct">v7 · 17/08 10:22</div></div>
+  <div class="sb-ft"><div class="pw">Powered by AuditSystem</div><div class="ct">v7 · 17/08 10:22</div></div>
 </div>
 
 <div class="mn">
@@ -67,9 +67,9 @@
     <div class="cal-wrap">
       <div class="cal-head"><h3 id="calTitle">—</h3>
         <div class="cal-legend">
-          <div class="ll"><span class="ll-dot" style="background:#FFF8EC"></span>Baixo</div>
-          <div class="ll"><span class="ll-dot" style="background:#FFE0A6"></span>Médio</div>
-          <div class="ll"><span class="ll-dot" style="background:linear-gradient(135deg,#FFB833,#E8922A)"></span>Alto</div>
+          <div class="ll"><span class="ll-dot" style="background:#F5F5F5"></span>Baixo</div>
+          <div class="ll"><span class="ll-dot" style="background:#D4D4D4"></span>Médio</div>
+          <div class="ll"><span class="ll-dot" style="background:linear-gradient(135deg,#404040,#FFFFFF)"></span>Alto</div>
         </div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
@@ -181,7 +181,7 @@
   </div>
 
   <div class="pg" id="pg-bancario">
-    <div class="ph"><h2>Conciliação Bancária</h2><span class="bd" id="bdBanc">Itaú · Ag 4313 · CC 0098977-6</span></div>
+    <div class="ph"><h2>Conciliação Bancária</h2><span class="bd" id="bdBanc">Banco Demo · Ag 0001 · CC 10001-1</span></div>
     <div id="filter-bancario" class="page-filter"></div>
     <div class="intro-card"><h4>Sobre esta análise</h4><p>Confronta a <strong>agenda de pagamento da Rede</strong> (o que ela se comprometeu a pagar) com o <strong>comprovante de depósito da própria Rede</strong> (o que ela declara ter depositado), somando os <strong>ajustes</strong> que ela desconta direto do recebível — aluguel de maquininha e taxa de antecipação.</p><p style="margin-top:6px"><strong>Depósito = Previsto − Ajustes.</strong> O dia fecha quando a diferença é menor que R$ 5,00. O extrato do Itaú entra como referência do que passou pela conta, mas não é a base do cálculo — ele sofre defasagem D+N e não enxerga o que foi cedido ao Tribanco.</p></div>
     <div id="bcC"></div>
@@ -246,10 +246,10 @@
   </div>
 </div>
 
-<div id="uc-loader" style="position:fixed;inset:0;background:rgba(15,36,71,.85);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:Segoe UI,sans-serif;">
-  <div style="width:60px;height:60px;border:5px solid rgba(255,255,255,.15);border-top-color:#E8922A;border-radius:50%;animation:sp .8s linear infinite;"></div>
-  <div style="margin-top:20px;font-size:14px;letter-spacing:1px;">Carregando UpCard...</div>
-  <div id="uc-loader-sub" style="margin-top:8px;font-size:11px;opacity:.6;">consultando fn_dashboard_data</div>
+<div id="uc-loader" style="position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-family:Segoe UI,sans-serif;">
+  <div style="width:60px;height:60px;border:5px solid rgba(255,255,255,.15);border-top-color:#FFFFFF;border-radius:50%;animation:sp .8s linear infinite;"></div>
+  <div style="margin-top:20px;font-size:14px;letter-spacing:1px;">Carregando AuditSystem...</div>
+  <div id="uc-loader-sub" style="margin-top:8px;font-size:11px;opacity:.6;">carregando base demonstrativa</div>
 </div>
 
 <script src="js/data_default.js"></script>
@@ -260,3 +260,4 @@
 <script src="js/cache_clear.js"></script>
 <script src="js/banco_observer.js"></script>
 </body></html>
+
